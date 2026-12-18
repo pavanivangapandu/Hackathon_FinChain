@@ -1,0 +1,2074 @@
+{
+  "users": [
+    {
+      "id": "usr_borrower_1",
+      "name": "Aarav Mehta",
+      "email": "borrower@finchain.demo",
+      "role": "borrower",
+      "walletAddress": "0x5b2553e9eef768097f0adb357846ed6d25429d3d",
+      "organization": "Individual Applicant",
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+    },
+    {
+      "id": "usr_borrower_2",
+      "name": "Priya Nair",
+      "email": "priya.nair@finchain.demo",
+      "role": "borrower",
+      "walletAddress": "0x52eab047d16d7c44498992e53a4d25b3108a87b0",
+      "organization": "Nair Design Studio",
+      "createdAt": "2026-11-25T09:00:00.000Z",
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+    },
+    {
+      "id": "usr_borrower_3",
+      "name": "Rohan Kulkarni",
+      "email": "rohan.k@finchain.demo",
+      "role": "borrower",
+      "walletAddress": "0x6d533e2e486ce83d81763dd85813e7717e98dfe5",
+      "organization": "Independent Contractor",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+    },
+    {
+      "id": "usr_lender_1",
+      "name": "Ananya Verma",
+      "email": "lender@finchain.demo",
+      "role": "lender",
+      "walletAddress": "0x6b883473c3e971f2a423f98ae82739a8db2c506e",
+      "organization": "Horizon Credit Pool",
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+    },
+    {
+      "id": "usr_auditor_1",
+      "name": "Vikram Deshmukh",
+      "email": "auditor@finchain.demo",
+      "role": "auditor",
+      "walletAddress": "0xc8f0c2500fa61d5eb070952c15c8fcf73059920f",
+      "organization": "Veritas Ledger Oversight",
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+    },
+    {
+      "id": "usr_1797579927733_qusc6",
+      "name": "pavani",
+      "email": "pavani@gmail.com",
+      "role": "borrower",
+      "walletAddress": "0x45c93129c525221e42adad10335f7fbbf5e32cda",
+      "organization": "Individual Applicant",
+      "createdAt": "2026-12-18T07:45:27.733Z",
+      "passwordHash": "4079fe4b3bb89e28542d9a94c5c05917:a26cd747d8edd9488130614750f2e8d509de82be0b5fb4a478a9e3f335359b5903847eb9906b75a479d31f97bacb351693b779ab41eca0bcaec3f11a4a907558"
+    },
+    {
+      "id": "usr_1797580289837_jw8ax",
+      "name": "mounika",
+      "email": "mounika@gmail.com",
+      "role": "lender",
+      "walletAddress": "0xf7a1553543817fe6f1eaaf04209692071450ca57",
+      "organization": "FinChain Member",
+      "createdAt": "2026-12-18T07:51:29.837Z",
+      "passwordHash": "51ba632554287684fe3f8405133bca7f:095245935704661f240fa9255c99226e0b2def25ddaf833522f6016cabf03ac7125261d2b82c64008c06a47ef9f4f542fb28d76c1171c881feec51a556635140"
+    },
+    {
+      "id": "usr_1797580557248_95w31",
+      "name": "shiva",
+      "email": "shiva@gmail.com",
+      "role": "auditor",
+      "walletAddress": "0x5c9307c76f3e791a4bd66c287d3907eca521b6b6",
+      "organization": "FinChain Member",
+      "createdAt": "2026-12-18T07:55:57.248Z",
+      "passwordHash": "347b8786bea62f65ddb240eba0850f3b:e4c9ecbac64ee5f82cb6995355c34d0e46d053a45181fe68d7909a7b16db418b237eabbe967ba516f3cdee7913d4e858cbcb92859f48c9b0078b654adc2b5fac"
+    }
+  ],
+  "loans": [
+    {
+      "loanId": "LN1001",
+      "borrowerId": "usr_borrower_1",
+      "borrowerName": "Aarav Mehta",
+      "borrowerEmail": "borrower@finchain.demo",
+      "monthlyIncome": 95000,
+      "existingMonthlyDebt": 8000,
+      "employmentType": "salaried",
+      "repaymentHistory": "good",
+      "requestedAmount": 200000,
+      "tenureMonths": 12,
+      "loanPurpose": "Postgraduate Technical Certification",
+      "status": "repaying",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "updatedAt": "2026-12-18T08:33:19.168Z",
+      "aiAssessment": {
+        "riskScore": 97,
+        "defaultProbability": 0.0343,
+        "riskCategory": "Low",
+        "recommendedMaxAmount": 230000,
+        "suggestedInterestRate": 9.7,
+        "debtToIncomeRatio": 0.271,
+        "estimatedMonthlyEmi": 17555,
+        "summary": "Low default probability (3.4%). Strong income coverage and consistent repayment profile support approval near requested terms.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "27% of monthly income",
+            "impact": "positive",
+            "contribution": 0.41,
+            "explanation": "Estimated EMI plus existing debt takes 27% of monthly earnings, leaving healthy surplus."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Good track record",
+            "impact": "positive",
+            "contribution": 0.92,
+            "explanation": "Historical payment discipline (good) reduces predicted default risk."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "18% of annual income",
+            "impact": "positive",
+            "contribution": 0.52,
+            "explanation": "Requested principal is proportionate (18%) relative to annual earnings."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Verified salaried income",
+            "impact": "positive",
+            "contribution": 0.58,
+            "explanation": "Verified salaried income carries a stabilizing cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "12 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T07:42:59.450Z"
+        }
+      },
+      "lenderDecision": {
+        "lenderId": "usr_lender_1",
+        "lenderName": "Ananya Verma",
+        "decision": "approved",
+        "approvedAmount": 180000,
+        "interestRate": 10.5,
+        "tenureMonths": 12,
+        "reason": "Stable salaried income and healthy EMI-to-income ratio meet underwriting criteria.",
+        "decidedAt": "2026-12-03T09:00:00.000Z"
+      },
+      "smartContract": {
+        "contractAddress": "0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8",
+        "network": "FinChain Sepolia Testnet",
+        "chainId": 11155111,
+        "contractStatus": "Repaying",
+        "approvedAmount": 180000,
+        "interestRate": 10.5,
+        "tenureMonths": 12,
+        "totalRepayable": 190401,
+        "amountRepaid": 47601,
+        "remainingBalance": 142800,
+        "lastTxHash": "0x8c31ce5359da51f20776520380350e7503a86ac0b5bec3f3c1a0989154208324",
+        "blockNumber": 4819232
+      },
+      "installments": [
+        {
+          "installmentNumber": 1,
+          "dueDate": "2027-01-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 14292,
+          "interestComponent": 1575,
+          "status": "paid",
+          "paidAt": "2026-12-06T09:00:00.000Z",
+          "txHash": "0xb49fda3cfc7e25c0413ebd584a330bec7c80b53e4b66367d2e9de72e29f566d2"
+        },
+        {
+          "installmentNumber": 2,
+          "dueDate": "2027-02-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 14417,
+          "interestComponent": 1450,
+          "status": "paid",
+          "paidAt": "2026-12-09T09:00:00.000Z",
+          "txHash": "0x706075ad1df6766e785be3c1af02051fe2494f8deff4bece8b9106720037c434"
+        },
+        {
+          "installmentNumber": 3,
+          "dueDate": "2027-03-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 14543,
+          "interestComponent": 1324,
+          "status": "paid",
+          "paidAt": "2026-12-18T08:33:19.168Z",
+          "paymentMethod": "upi_phonepe",
+          "upiId": "aarav@ybl",
+          "upiRef": "UPIE97A4C8A1FD7",
+          "txHash": "0x8c31ce5359da51f20776520380350e7503a86ac0b5bec3f3c1a0989154208324"
+        },
+        {
+          "installmentNumber": 4,
+          "dueDate": "2027-04-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 14670,
+          "interestComponent": 1197,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 5,
+          "dueDate": "2027-05-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 14799,
+          "interestComponent": 1068,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 6,
+          "dueDate": "2027-06-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 14928,
+          "interestComponent": 939,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 7,
+          "dueDate": "2027-07-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 15059,
+          "interestComponent": 808,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 8,
+          "dueDate": "2027-08-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 15191,
+          "interestComponent": 676,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 9,
+          "dueDate": "2027-09-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 15324,
+          "interestComponent": 543,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 10,
+          "dueDate": "2027-10-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 15458,
+          "interestComponent": 409,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 11,
+          "dueDate": "2027-11-04T09:00:00.000Z",
+          "amount": 15867,
+          "principalComponent": 15593,
+          "interestComponent": 274,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 12,
+          "dueDate": "2027-12-04T09:00:00.000Z",
+          "amount": 15864,
+          "principalComponent": 15726,
+          "interestComponent": 138,
+          "status": "upcoming"
+        }
+      ],
+      "documents": [
+        {
+          "id": "DOC-LN1001-01",
+          "loanId": "LN1001",
+          "filename": "LN1001_smart_loan_agreement.txt",
+          "documentType": "Loan Agreement",
+          "cid": "bafkreicsi3npexppxx63tospacei3q6ebsharcat3kbz3qwflhqvl6s2sq",
+          "contentHash": "5246daf25defbdfdb9ba4f00888dc3c40c8e088813da839dc2c559e155fa5a94",
+          "sizeBytes": 1181,
+          "uploadedAt": "2026-12-03T10:00:00.000Z",
+          "uploadedBy": "Ananya Verma",
+          "content": "FINCHAIN FORGE — DECENTRALIZED SMART LOAN AGREEMENT\n====================================================\nLoan Reference ID : LN1001\nSmart Contract    : 0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8 (FinChain Sepolia Testnet)\nAgreement Issued  : 2026-12-03T09:00:00.000Z\n\n1. PARTIES\n   Borrower       : Aarav Mehta (borrower@finchain.demo)\n   Lender         : Ananya Verma\n\n2. APPROVED FINANCIAL TERMS\n   Approved Principal : INR 1,80,000\n   Interest Rate      : 10.5% APR\n   Repayment Tenure   : 12 months\n   Total Repayable    : INR 1,90,401\n   Loan Purpose       : Postgraduate Technical Certification\n\n3. AI RISK ASSESSMENT SNAPSHOT\n   Credit Risk Score  : 97/100 (Low Risk)\n   Model Algorithm    : Logistic Regression (L2 Regularized)\n   Lender Rationale   : Stable salaried income and healthy EMI-to-income ratio meet underwriting criteria.\n\n4. SMART CONTRACT ENFORCEMENT RULES\n   - Only the assigned Lender address may invoke approveLoan() and disburseLoan().\n   - Double approval and post-completion repayments are rejected by contract invariants.\n   - Repayments exceeding remainingBalance are reverted.\n   - All lifecycle state transitions emit SHA-256 linked audit events."
+        }
+      ]
+    },
+    {
+      "loanId": "LN1002",
+      "borrowerId": "usr_borrower_1",
+      "borrowerName": "Aarav Mehta",
+      "borrowerEmail": "borrower@finchain.demo",
+      "monthlyIncome": 95000,
+      "existingMonthlyDebt": 14500,
+      "employmentType": "salaried",
+      "repaymentHistory": "excellent",
+      "requestedAmount": 120000,
+      "tenureMonths": 18,
+      "loanPurpose": "Home Solar Inverter Upgrade",
+      "status": "pending",
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z",
+      "aiAssessment": {
+        "riskScore": 98,
+        "defaultProbability": 0.0159,
+        "riskCategory": "Low",
+        "recommendedMaxAmount": 138000,
+        "suggestedInterestRate": 9.7,
+        "debtToIncomeRatio": 0.23,
+        "estimatedMonthlyEmi": 7190,
+        "summary": "Low default probability (1.6%). Strong income coverage and consistent repayment profile support approval near requested terms.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "23% of monthly income",
+            "impact": "positive",
+            "contribution": 0.57,
+            "explanation": "Estimated EMI plus existing debt takes 23% of monthly earnings, leaving healthy surplus."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Excellent track record",
+            "impact": "positive",
+            "contribution": 1.45,
+            "explanation": "Historical payment discipline (excellent) reduces predicted default risk."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "11% of annual income",
+            "impact": "positive",
+            "contribution": 0.62,
+            "explanation": "Requested principal is proportionate (11%) relative to annual earnings."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Verified salaried income",
+            "impact": "positive",
+            "contribution": 0.58,
+            "explanation": "Verified salaried income carries a stabilizing cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "18 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T07:42:59.476Z"
+        }
+      },
+      "installments": [],
+      "documents": []
+    },
+    {
+      "loanId": "LN1003",
+      "borrowerId": "usr_borrower_2",
+      "borrowerName": "Priya Nair",
+      "borrowerEmail": "priya.nair@finchain.demo",
+      "monthlyIncome": 62000,
+      "existingMonthlyDebt": 12000,
+      "employmentType": "self_employed",
+      "repaymentHistory": "average",
+      "requestedAmount": 250000,
+      "tenureMonths": 24,
+      "loanPurpose": "Design Studio Workstation Expansion",
+      "status": "pending",
+      "createdAt": "2026-12-09T09:00:00.000Z",
+      "updatedAt": "2026-12-09T09:00:00.000Z",
+      "aiAssessment": {
+        "riskScore": 81,
+        "defaultProbability": 0.1887,
+        "riskCategory": "Low",
+        "recommendedMaxAmount": 287500,
+        "suggestedInterestRate": 11,
+        "debtToIncomeRatio": 0.383,
+        "estimatedMonthlyEmi": 11652,
+        "summary": "Low default probability (18.9%). Strong income coverage and consistent repayment profile support approval near requested terms.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "38% of monthly income",
+            "impact": "neutral",
+            "contribution": -0.01,
+            "explanation": "Estimated EMI plus existing debt takes 38% of monthly earnings, leaving healthy surplus."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Average track record",
+            "impact": "neutral",
+            "contribution": 0.12,
+            "explanation": "Repayment record (average) requires tighter lender terms or collateral review."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "34% of annual income",
+            "impact": "positive",
+            "contribution": 0.3,
+            "explanation": "Requested principal is proportionate (34%) relative to annual earnings."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Self-employed cashflow",
+            "impact": "neutral",
+            "contribution": 0.15,
+            "explanation": "Self-employed cashflow carries a stabilizing cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "24 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T07:42:59.476Z"
+        }
+      },
+      "installments": [],
+      "documents": []
+    },
+    {
+      "loanId": "LN1004",
+      "borrowerId": "usr_borrower_3",
+      "borrowerName": "Rohan Kulkarni",
+      "borrowerEmail": "rohan.k@finchain.demo",
+      "monthlyIncome": 38000,
+      "existingMonthlyDebt": 18000,
+      "employmentType": "freelancer",
+      "repaymentHistory": "poor",
+      "requestedAmount": 320000,
+      "tenureMonths": 36,
+      "loanPurpose": "Working Capital Consolidation",
+      "status": "rejected",
+      "createdAt": "2026-12-09T21:00:00.000Z",
+      "updatedAt": "2026-12-18T07:54:08.577Z",
+      "aiAssessment": {
+        "riskScore": 12,
+        "defaultProbability": 0.9282,
+        "riskCategory": "High",
+        "recommendedMaxAmount": 38802,
+        "suggestedInterestRate": 22.9,
+        "debtToIncomeRatio": 0.753,
+        "estimatedMonthlyEmi": 12370,
+        "summary": "Elevated default probability (92.8%). Debt burden or credit history triggers high-risk flags requiring conservative underwriting or decline.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "75% of monthly income",
+            "impact": "negative",
+            "contribution": -1.42,
+            "explanation": "Estimated monthly obligations consume 75% of earnings, compressing repayment headroom."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Prior delinquencies",
+            "impact": "negative",
+            "contribution": -1.65,
+            "explanation": "Repayment record (poor) requires tighter lender terms or collateral review."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "70% of annual income",
+            "impact": "negative",
+            "contribution": -0.21,
+            "explanation": "Requested principal equals 70% of annual income, elevating leverage exposure."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Variable freelance income",
+            "impact": "negative",
+            "contribution": -0.18,
+            "explanation": "Variable freelance income carries a volatile cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "36 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T07:42:59.476Z"
+        }
+      },
+      "installments": [],
+      "documents": [],
+      "lenderDecision": {
+        "lenderId": "usr_1797580289837_jw8ax",
+        "lenderName": "mounika",
+        "decision": "rejected",
+        "approvedAmount": 0,
+        "interestRate": 0,
+        "tenureMonths": 36,
+        "reason": "Elevated default probability and debt-to-income ratio exceed institutional risk ceiling.",
+        "decidedAt": "2026-12-18T07:54:08.577Z"
+      }
+    },
+    {
+      "loanId": "LN1005",
+      "borrowerId": "usr_borrower_2",
+      "borrowerName": "Priya Nair",
+      "borrowerEmail": "priya.nair@finchain.demo",
+      "monthlyIncome": 62000,
+      "existingMonthlyDebt": 5000,
+      "employmentType": "business_owner",
+      "repaymentHistory": "excellent",
+      "requestedAmount": 60000,
+      "tenureMonths": 6,
+      "loanPurpose": "Client Equipment Bridge Financing",
+      "status": "completed",
+      "createdAt": "2026-11-25T09:00:00.000Z",
+      "updatedAt": "2026-12-07T09:00:00.000Z",
+      "aiAssessment": {
+        "riskScore": 98,
+        "defaultProbability": 0.0209,
+        "riskCategory": "Low",
+        "recommendedMaxAmount": 69000,
+        "suggestedInterestRate": 9.7,
+        "debtToIncomeRatio": 0.248,
+        "estimatedMonthlyEmi": 10285,
+        "summary": "Low default probability (2.1%). Strong income coverage and consistent repayment profile support approval near requested terms.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "25% of monthly income",
+            "impact": "positive",
+            "contribution": 0.5,
+            "explanation": "Estimated EMI plus existing debt takes 25% of monthly earnings, leaving healthy surplus."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Excellent track record",
+            "impact": "positive",
+            "contribution": 1.45,
+            "explanation": "Historical payment discipline (excellent) reduces predicted default risk."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "8% of annual income",
+            "impact": "positive",
+            "contribution": 0.66,
+            "explanation": "Requested principal is proportionate (8%) relative to annual earnings."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Registered business revenue",
+            "impact": "positive",
+            "contribution": 0.34,
+            "explanation": "Registered business revenue carries a stabilizing cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "6 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T07:42:59.476Z"
+        }
+      },
+      "lenderDecision": {
+        "lenderId": "usr_lender_1",
+        "lenderName": "Ananya Verma",
+        "decision": "approved",
+        "approvedAmount": 60000,
+        "interestRate": 9.8,
+        "tenureMonths": 6,
+        "reason": "Low leverage and short 6-month repayment cycle approved in full.",
+        "decidedAt": "2026-11-25T21:00:00.000Z"
+      },
+      "smartContract": {
+        "contractAddress": "0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8",
+        "network": "FinChain Sepolia Testnet",
+        "chainId": 11155111,
+        "contractStatus": "Completed",
+        "approvedAmount": 60000,
+        "interestRate": 9.8,
+        "tenureMonths": 6,
+        "totalRepayable": 61726,
+        "amountRepaid": 61726,
+        "remainingBalance": 0,
+        "lastTxHash": "0x6700efafa8fd68ace6a8ae894fe701ebaa4862bf18bd764913d14919f0916f53",
+        "blockNumber": 4819218
+      },
+      "installments": [
+        {
+          "installmentNumber": 1,
+          "dueDate": "2026-12-26T09:00:00.000Z",
+          "amount": 10288,
+          "principalComponent": 9798,
+          "interestComponent": 490,
+          "status": "paid",
+          "paidAt": "2026-11-27T09:00:00.000Z",
+          "txHash": "0x13b0555d8195364f0d7933d624d517fd2a699aa34c3733a77517a2da9a04a41c"
+        },
+        {
+          "installmentNumber": 2,
+          "dueDate": "2027-01-26T09:00:00.000Z",
+          "amount": 10288,
+          "principalComponent": 9878,
+          "interestComponent": 410,
+          "status": "paid",
+          "paidAt": "2026-11-29T09:00:00.000Z",
+          "txHash": "0x701983204c12db7e5b68051b7cde02a0da7e74de519d602ef5b2201e3f0cae9a"
+        },
+        {
+          "installmentNumber": 3,
+          "dueDate": "2027-02-26T09:00:00.000Z",
+          "amount": 10288,
+          "principalComponent": 9959,
+          "interestComponent": 329,
+          "status": "paid",
+          "paidAt": "2026-12-01T09:00:00.000Z",
+          "txHash": "0xe6ac34abd384df4a4ce5000095bd8d1f4c63d1d8f05a470814b91b14d3750824"
+        },
+        {
+          "installmentNumber": 4,
+          "dueDate": "2027-03-26T09:00:00.000Z",
+          "amount": 10288,
+          "principalComponent": 10040,
+          "interestComponent": 248,
+          "status": "paid",
+          "paidAt": "2026-12-03T09:00:00.000Z",
+          "txHash": "0x0cc442cb36c546cab2a66d42a049c2c47ab9f0094c638831d6c635ca296ba6be"
+        },
+        {
+          "installmentNumber": 5,
+          "dueDate": "2027-04-26T09:00:00.000Z",
+          "amount": 10288,
+          "principalComponent": 10122,
+          "interestComponent": 166,
+          "status": "paid",
+          "paidAt": "2026-12-05T09:00:00.000Z",
+          "txHash": "0x8a4bbd8245b8d8671945d5acf3e6de240fa99d83f6bbe4662d5605a4fa292a5b"
+        },
+        {
+          "installmentNumber": 6,
+          "dueDate": "2027-05-26T09:00:00.000Z",
+          "amount": 10286,
+          "principalComponent": 10203,
+          "interestComponent": 83,
+          "status": "paid",
+          "paidAt": "2026-12-07T09:00:00.000Z",
+          "txHash": "0xf2e7fea86f7ab417e9ee09d8f0d3ce685ef30be3de5b6971767860c290d258cd"
+        }
+      ],
+      "documents": [
+        {
+          "id": "DOC-LN1005-01",
+          "loanId": "LN1005",
+          "filename": "LN1005_smart_loan_agreement.txt",
+          "documentType": "Loan Agreement",
+          "cid": "bafkreigtqwntk4o3lt5izpbhs3xujoozkpp6yoxcdamm32tad6ovupwsai",
+          "contentHash": "d3859b3571db5cfa8cbc2796ef44b9d953dfec3ae21818cdea601f9d5a3ed202",
+          "sizeBytes": 1155,
+          "uploadedAt": "2026-11-25T23:24:00.000Z",
+          "uploadedBy": "Ananya Verma",
+          "content": "FINCHAIN FORGE — DECENTRALIZED SMART LOAN AGREEMENT\n====================================================\nLoan Reference ID : LN1005\nSmart Contract    : 0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8 (FinChain Sepolia Testnet)\nAgreement Issued  : 2026-11-25T21:00:00.000Z\n\n1. PARTIES\n   Borrower       : Priya Nair (priya.nair@finchain.demo)\n   Lender         : Ananya Verma\n\n2. APPROVED FINANCIAL TERMS\n   Approved Principal : INR 60,000\n   Interest Rate      : 9.8% APR\n   Repayment Tenure   : 6 months\n   Total Repayable    : INR 61,726\n   Loan Purpose       : Client Equipment Bridge Financing\n\n3. AI RISK ASSESSMENT SNAPSHOT\n   Credit Risk Score  : 98/100 (Low Risk)\n   Model Algorithm    : Logistic Regression (L2 Regularized)\n   Lender Rationale   : Low leverage and short 6-month repayment cycle approved in full.\n\n4. SMART CONTRACT ENFORCEMENT RULES\n   - Only the assigned Lender address may invoke approveLoan() and disburseLoan().\n   - Double approval and post-completion repayments are rejected by contract invariants.\n   - Repayments exceeding remainingBalance are reverted.\n   - All lifecycle state transitions emit SHA-256 linked audit events."
+        }
+      ]
+    },
+    {
+      "loanId": "LN1006",
+      "borrowerId": "usr_1797579927733_qusc6",
+      "borrowerName": "pavani",
+      "borrowerEmail": "pavani@gmail.com",
+      "monthlyIncome": 40000,
+      "existingMonthlyDebt": 0,
+      "employmentType": "salaried",
+      "repaymentHistory": "good",
+      "requestedAmount": 20000,
+      "tenureMonths": 40,
+      "loanPurpose": "Educational",
+      "status": "repaying",
+      "createdAt": "2026-12-18T07:48:31.302Z",
+      "updatedAt": "2026-12-18T09:05:21.048Z",
+      "aiAssessment": {
+        "riskScore": 98,
+        "defaultProbability": 0.011,
+        "riskCategory": "Low",
+        "recommendedMaxAmount": 23000,
+        "suggestedInterestRate": 9.7,
+        "debtToIncomeRatio": 0.015,
+        "estimatedMonthlyEmi": 587,
+        "summary": "Low default probability (1.1%). Strong income coverage and consistent repayment profile support approval near requested terms.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "2% of monthly income",
+            "impact": "positive",
+            "contribution": 1.39,
+            "explanation": "Estimated EMI plus existing debt takes 2% of monthly earnings, leaving healthy surplus."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Good track record",
+            "impact": "positive",
+            "contribution": 0.92,
+            "explanation": "Historical payment discipline (good) reduces predicted default risk."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "4% of annual income",
+            "impact": "positive",
+            "contribution": 0.71,
+            "explanation": "Requested principal is proportionate (4%) relative to annual earnings."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Verified salaried income",
+            "impact": "positive",
+            "contribution": 0.58,
+            "explanation": "Verified salaried income carries a stabilizing cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "40 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T07:48:31.302Z"
+        }
+      },
+      "installments": [
+        {
+          "installmentNumber": 1,
+          "dueDate": "2027-01-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 425,
+          "interestComponent": 162,
+          "status": "paid",
+          "paidAt": "2026-12-18T07:59:24.385Z",
+          "txHash": "0xd06474beeef1ce78e35344e8f7b0d342fd3922257e6ba19185f75102ea2f6850"
+        },
+        {
+          "installmentNumber": 2,
+          "dueDate": "2027-02-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 429,
+          "interestComponent": 158,
+          "status": "paid",
+          "paidAt": "2026-12-18T07:59:34.392Z",
+          "txHash": "0x014f03aeb648f7bea37eea23635991eb5215dd62c99edd8551bc0e7b361b91d9"
+        },
+        {
+          "installmentNumber": 3,
+          "dueDate": "2027-03-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 432,
+          "interestComponent": 155,
+          "status": "paid",
+          "paidAt": "2026-12-18T09:05:21.048Z",
+          "paymentMethod": "wallet",
+          "txHash": "0x375e74e137677b149ad1da3d615147132ef20421f4d1352799f17defb4d581bf"
+        },
+        {
+          "installmentNumber": 4,
+          "dueDate": "2027-04-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 436,
+          "interestComponent": 151,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 5,
+          "dueDate": "2027-05-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 439,
+          "interestComponent": 148,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 6,
+          "dueDate": "2027-06-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 443,
+          "interestComponent": 144,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 7,
+          "dueDate": "2027-07-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 446,
+          "interestComponent": 141,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 8,
+          "dueDate": "2027-08-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 450,
+          "interestComponent": 137,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 9,
+          "dueDate": "2027-09-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 454,
+          "interestComponent": 133,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 10,
+          "dueDate": "2027-10-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 457,
+          "interestComponent": 130,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 11,
+          "dueDate": "2027-11-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 461,
+          "interestComponent": 126,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 12,
+          "dueDate": "2027-12-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 465,
+          "interestComponent": 122,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 13,
+          "dueDate": "2028-01-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 468,
+          "interestComponent": 119,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 14,
+          "dueDate": "2028-02-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 472,
+          "interestComponent": 115,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 15,
+          "dueDate": "2028-03-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 476,
+          "interestComponent": 111,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 16,
+          "dueDate": "2028-04-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 480,
+          "interestComponent": 107,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 17,
+          "dueDate": "2028-05-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 484,
+          "interestComponent": 103,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 18,
+          "dueDate": "2028-06-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 488,
+          "interestComponent": 99,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 19,
+          "dueDate": "2028-07-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 492,
+          "interestComponent": 95,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 20,
+          "dueDate": "2028-08-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 496,
+          "interestComponent": 91,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 21,
+          "dueDate": "2028-09-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 500,
+          "interestComponent": 87,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 22,
+          "dueDate": "2028-10-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 504,
+          "interestComponent": 83,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 23,
+          "dueDate": "2028-11-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 508,
+          "interestComponent": 79,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 24,
+          "dueDate": "2028-12-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 512,
+          "interestComponent": 75,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 25,
+          "dueDate": "2029-01-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 516,
+          "interestComponent": 71,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 26,
+          "dueDate": "2029-02-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 520,
+          "interestComponent": 67,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 27,
+          "dueDate": "2029-03-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 524,
+          "interestComponent": 63,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 28,
+          "dueDate": "2029-04-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 529,
+          "interestComponent": 58,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 29,
+          "dueDate": "2029-05-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 533,
+          "interestComponent": 54,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 30,
+          "dueDate": "2029-06-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 537,
+          "interestComponent": 50,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 31,
+          "dueDate": "2029-07-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 542,
+          "interestComponent": 45,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 32,
+          "dueDate": "2029-08-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 546,
+          "interestComponent": 41,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 33,
+          "dueDate": "2029-09-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 550,
+          "interestComponent": 37,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 34,
+          "dueDate": "2029-10-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 555,
+          "interestComponent": 32,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 35,
+          "dueDate": "2029-11-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 559,
+          "interestComponent": 28,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 36,
+          "dueDate": "2029-12-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 564,
+          "interestComponent": 23,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 37,
+          "dueDate": "2030-01-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 568,
+          "interestComponent": 19,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 38,
+          "dueDate": "2030-02-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 573,
+          "interestComponent": 14,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 39,
+          "dueDate": "2030-03-18T07:52:27.338Z",
+          "amount": 587,
+          "principalComponent": 578,
+          "interestComponent": 9,
+          "status": "upcoming"
+        },
+        {
+          "installmentNumber": 40,
+          "dueDate": "2030-04-18T07:52:27.338Z",
+          "amount": 594,
+          "principalComponent": 589,
+          "interestComponent": 5,
+          "status": "upcoming"
+        }
+      ],
+      "documents": [
+        {
+          "id": "DOC-LN1006-01",
+          "loanId": "LN1006",
+          "filename": "LN1006_smart_loan_agreement.txt",
+          "documentType": "Loan Agreement",
+          "cid": "bafkreievr5c3yxs3k4rj3rvl3t4v5cwuifir7tgj6rxoqjn3i75bhf7wzu",
+          "contentHash": "958f45bc5e5b57229dc6abdcf95e8ad441511fccc9f46ee825bb47fa1397f6cd",
+          "sizeBytes": 1124,
+          "uploadedAt": "2026-12-18T07:52:27.338Z",
+          "uploadedBy": "mounika",
+          "content": "FINCHAIN FORGE — DECENTRALIZED SMART LOAN AGREEMENT\n====================================================\nLoan Reference ID : LN1006\nSmart Contract    : 0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8 (FinChain Sepolia Testnet)\nAgreement Issued  : 2026-12-18T07:52:27.338Z\n\n1. PARTIES\n   Borrower       : pavani (pavani@gmail.com)\n   Lender         : mounika\n\n2. APPROVED FINANCIAL TERMS\n   Approved Principal : INR 20,000\n   Interest Rate      : 9.7% APR\n   Repayment Tenure   : 40 months\n   Total Repayable    : INR 23,487\n   Loan Purpose       : Educational\n\n3. AI RISK ASSESSMENT SNAPSHOT\n   Credit Risk Score  : 98/100 (Low Risk)\n   Model Algorithm    : Logistic Regression (L2 Regularized)\n   Lender Rationale   : Borrower cashflow and model risk score satisfy underwriting guidelines.\n\n4. SMART CONTRACT ENFORCEMENT RULES\n   - Only the assigned Lender address may invoke approveLoan() and disburseLoan().\n   - Double approval and post-completion repayments are rejected by contract invariants.\n   - Repayments exceeding remainingBalance are reverted.\n   - All lifecycle state transitions emit SHA-256 linked audit events."
+        }
+      ],
+      "lenderDecision": {
+        "lenderId": "usr_1797580289837_jw8ax",
+        "lenderName": "mounika",
+        "decision": "approved",
+        "approvedAmount": 20000,
+        "interestRate": 9.7,
+        "tenureMonths": 40,
+        "reason": "Borrower cashflow and model risk score satisfy underwriting guidelines.",
+        "decidedAt": "2026-12-18T07:52:27.338Z"
+      },
+      "smartContract": {
+        "contractAddress": "0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8",
+        "network": "FinChain Sepolia Testnet",
+        "chainId": 11155111,
+        "contractStatus": "Repaying",
+        "approvedAmount": 20000,
+        "interestRate": 9.7,
+        "tenureMonths": 40,
+        "totalRepayable": 23487,
+        "amountRepaid": 1761,
+        "remainingBalance": 21726,
+        "lastTxHash": "0x375e74e137677b149ad1da3d615147132ef20421f4d1352799f17defb4d581bf",
+        "blockNumber": 4819233
+      }
+    },
+    {
+      "loanId": "LN1007",
+      "borrowerId": "usr_borrower_1",
+      "borrowerName": "Aarav Mehta",
+      "borrowerEmail": "borrower@finchain.demo",
+      "monthlyIncome": 85000,
+      "existingMonthlyDebt": 8000,
+      "employmentType": "salaried",
+      "repaymentHistory": "good",
+      "requestedAmount": 150000,
+      "tenureMonths": 18,
+      "loanPurpose": "Verification Upload Test",
+      "status": "pending",
+      "createdAt": "2026-12-18T08:21:23.642Z",
+      "updatedAt": "2026-12-18T08:21:23.642Z",
+      "aiAssessment": {
+        "riskScore": 97,
+        "defaultProbability": 0.0256,
+        "riskCategory": "Low",
+        "recommendedMaxAmount": 172500,
+        "suggestedInterestRate": 9.7,
+        "debtToIncomeRatio": 0.202,
+        "estimatedMonthlyEmi": 8988,
+        "summary": "Low default probability (2.6%). Strong income coverage and consistent repayment profile support approval near requested terms.",
+        "factors": [
+          {
+            "feature": "Debt-to-Income Ratio",
+            "valueLabel": "20% of monthly income",
+            "impact": "positive",
+            "contribution": 0.68,
+            "explanation": "Estimated EMI plus existing debt takes 20% of monthly earnings, leaving healthy surplus."
+          },
+          {
+            "feature": "Repayment History",
+            "valueLabel": "Good track record",
+            "impact": "positive",
+            "contribution": 0.92,
+            "explanation": "Historical payment discipline (good) reduces predicted default risk."
+          },
+          {
+            "feature": "Loan-to-Annual-Income",
+            "valueLabel": "15% of annual income",
+            "impact": "positive",
+            "contribution": 0.56,
+            "explanation": "Requested principal is proportionate (15%) relative to annual earnings."
+          },
+          {
+            "feature": "Employment Stability",
+            "valueLabel": "Verified salaried income",
+            "impact": "positive",
+            "contribution": 0.58,
+            "explanation": "Verified salaried income carries a stabilizing cashflow coefficient in the model."
+          },
+          {
+            "feature": "Amortization Tenure",
+            "valueLabel": "18 months",
+            "impact": "positive",
+            "contribution": 0.25,
+            "explanation": "Requested tenure sits inside the balanced 12–36 month amortization window."
+          }
+        ],
+        "modelMetadata": {
+          "algorithm": "Logistic Regression (L2 Regularized)",
+          "datasetSize": 12000,
+          "holdoutAccuracy": 0.884,
+          "rocAuc": 0.912,
+          "evaluatedAt": "2026-12-18T08:21:23.643Z"
+        }
+      },
+      "installments": [],
+      "documents": [
+        {
+          "id": "DOC-LN1007-KYC-01",
+          "loanId": "LN1007",
+          "filename": "pan_demo.txt",
+          "documentType": "Identity Proof",
+          "mimeType": "text/plain",
+          "base64Data": "U2FtcGxlIEtZQyBQQU4gQ2FyZCBEZW1v",
+          "cid": "bafkreihjy2zeeyg3c2xy2puhw5dinpndzqbqyzcevasoatyql62lnb4m3y",
+          "contentHash": "e9c6b24260db16af8d3e87b74686bda3cc030c6444a824e04f105fb4b6878cde",
+          "sizeBytes": 24,
+          "uploadedAt": "2026-12-18T08:21:23.642Z",
+          "uploadedBy": "Aarav Mehta",
+          "content": "Sample KYC PAN Card Demo"
+        }
+      ]
+    }
+  ],
+  "loanEvents": [
+    {
+      "eventId": "EVT-LN1001-001",
+      "loanId": "LN1001",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-02T09:00:00.000Z",
+      "payload": {
+        "requestedAmount": 200000,
+        "tenureMonths": 12,
+        "purpose": "Postgraduate Technical Certification"
+      },
+      "txHash": "0xa6b0901900bce628727ab0bf8b7de5f43ac2c9855566cd3a613bacd3acd5d626",
+      "blockNumber": 4819200,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "7bec27714cc25995b5f6e15e55056e53669e4bac74c72f9fc167a776d487ccd8"
+    },
+    {
+      "eventId": "EVT-LN1001-002",
+      "loanId": "LN1001",
+      "sequence": 2,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-12-02T09:06:00.000Z",
+      "payload": {
+        "riskScore": 97,
+        "riskCategory": "Low",
+        "defaultProbability": 0.0343
+      },
+      "txHash": "0x428b68f5555f461670a34b4841fcace1aba3d5cfc085774adfae6cd61aa15b27",
+      "blockNumber": 4819201,
+      "previousHash": "7bec27714cc25995b5f6e15e55056e53669e4bac74c72f9fc167a776d487ccd8",
+      "eventHash": "11f8e448062b739fd9d70393939c7f4298f06fd1a3e061a2639c94c729025bff"
+    },
+    {
+      "eventId": "EVT-LN1001-003",
+      "loanId": "LN1001",
+      "sequence": 3,
+      "eventType": "LENDER_DECISION_RECORDED",
+      "actorId": "usr_lender_1",
+      "actorRole": "lender",
+      "actorName": "Ananya Verma",
+      "timestamp": "2026-12-03T09:00:00.000Z",
+      "payload": {
+        "decision": "approved",
+        "approvedAmount": 180000,
+        "interestRate": 10.5,
+        "tenureMonths": 12
+      },
+      "txHash": "0xb246a38618490542fad0dea18e0ff3df1aefc8377ce02063bf56a51e43847411",
+      "blockNumber": 4819202,
+      "previousHash": "11f8e448062b739fd9d70393939c7f4298f06fd1a3e061a2639c94c729025bff",
+      "eventHash": "51618bdf253ac219ad5f9d7163beda02cb5a50007efc0bf0c29b9d5d0f289491"
+    },
+    {
+      "eventId": "EVT-LN1001-004",
+      "loanId": "LN1001",
+      "sequence": 4,
+      "eventType": "AGREEMENT_STORED_IPFS",
+      "actorId": "usr_lender_1",
+      "actorRole": "lender",
+      "actorName": "Ananya Verma",
+      "timestamp": "2026-12-03T10:00:00.000Z",
+      "payload": {
+        "cid": "bafkreicsi3npexppxx63tospacei3q6ebsharcat3kbz3qwflhqvl6s2sq",
+        "contentHash": "5246daf25defbdfdb9ba4f00888dc3c40c8e088813da839dc2c559e155fa5a94",
+        "filename": "LN1001_smart_loan_agreement.txt"
+      },
+      "txHash": "0x9fb0447fae254b2f9299384d97066beb1c5f9c876f1734e60b21ca8b48ac0a0a",
+      "blockNumber": 4819203,
+      "previousHash": "51618bdf253ac219ad5f9d7163beda02cb5a50007efc0bf0c29b9d5d0f289491",
+      "eventHash": "e308aec3181eec77c9cd5e175132e1fe7969a2a55a3c8da83da15ace89b89c25"
+    },
+    {
+      "eventId": "EVT-LN1001-005",
+      "loanId": "LN1001",
+      "sequence": 5,
+      "eventType": "LOAN_DISBURSED",
+      "actorId": "usr_lender_1",
+      "actorRole": "lender",
+      "actorName": "Ananya Verma",
+      "timestamp": "2026-12-04T09:00:00.000Z",
+      "payload": {
+        "disbursedAmount": 180000,
+        "contractAddress": "0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8"
+      },
+      "txHash": "0x5db4507208a74553216962d9e954610755b021862c1b62d30a0c3d58212904bb",
+      "blockNumber": 4819204,
+      "previousHash": "e308aec3181eec77c9cd5e175132e1fe7969a2a55a3c8da83da15ace89b89c25",
+      "eventHash": "79eb84b360ca94afe0418546896911e57da42e2118fc563913c96304fb4a757b"
+    },
+    {
+      "eventId": "EVT-LN1001-006",
+      "loanId": "LN1001",
+      "sequence": 6,
+      "eventType": "REPAYMENT_RECEIVED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-06T09:00:00.000Z",
+      "payload": {
+        "installmentNumber": 1,
+        "amount": 15867
+      },
+      "txHash": "0x90f1bee9063f2706160bb7787835ac2d45a34b02324bb3ff22adbb51583b524d",
+      "blockNumber": 4819205,
+      "previousHash": "79eb84b360ca94afe0418546896911e57da42e2118fc563913c96304fb4a757b",
+      "eventHash": "3442cfc816d47ae98a0289a173d6515f014214ed1a88d1156095c375d9378cdf"
+    },
+    {
+      "eventId": "EVT-LN1001-007",
+      "loanId": "LN1001",
+      "sequence": 7,
+      "eventType": "REPAYMENT_RECEIVED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-09T09:00:00.000Z",
+      "payload": {
+        "installmentNumber": 2,
+        "amount": 15867
+      },
+      "txHash": "0xda1e47716727df2e916f221dd36a186808891170a2cb2362d36d078f5a9640eb",
+      "blockNumber": 4819206,
+      "previousHash": "3442cfc816d47ae98a0289a173d6515f014214ed1a88d1156095c375d9378cdf",
+      "eventHash": "c989580411f0af5cb86842f9fba7e06633554fd6c986680a77b29699fa9f2a52"
+    },
+    {
+      "eventId": "EVT-LN1002-001",
+      "loanId": "LN1002",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-08T09:00:00.000Z",
+      "payload": {
+        "requestedAmount": 120000,
+        "tenureMonths": 18,
+        "purpose": "Home Solar Inverter Upgrade"
+      },
+      "txHash": "0x111b33cb5da3bb38ac80d8547e7149cb3efde770d4cccc0b158054f7aadb99ec",
+      "blockNumber": 4819207,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "ac7f55908149f69d27a1b36a75ce5f8caf960b3869131e506232057a68a539cf"
+    },
+    {
+      "eventId": "EVT-LN1002-002",
+      "loanId": "LN1002",
+      "sequence": 2,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-12-08T09:06:00.000Z",
+      "payload": {
+        "riskScore": 98,
+        "riskCategory": "Low",
+        "defaultProbability": 0.0159
+      },
+      "txHash": "0x8048e7424e0c697fb53484bb3dbbb198f49e3778f8c3caf699ee6e5e89699e3f",
+      "blockNumber": 4819208,
+      "previousHash": "ac7f55908149f69d27a1b36a75ce5f8caf960b3869131e506232057a68a539cf",
+      "eventHash": "0330f14c4952c8bb8420538e11ae2104c06ce9cdf504e96d728d3dd90e82b599"
+    },
+    {
+      "eventId": "EVT-LN1003-001",
+      "loanId": "LN1003",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_borrower_2",
+      "actorRole": "borrower",
+      "actorName": "Priya Nair",
+      "timestamp": "2026-12-09T09:00:00.000Z",
+      "payload": {
+        "requestedAmount": 250000,
+        "tenureMonths": 24,
+        "purpose": "Design Studio Workstation Expansion"
+      },
+      "txHash": "0xe4f64521fbc0a614611824178376f7a677ef3153ec13b11b880c35a6dba8cfba",
+      "blockNumber": 4819209,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "0acc7db247bd03196ee7bec74ae064cd4bc464744a9c660c2fa50912f88d1f15"
+    },
+    {
+      "eventId": "EVT-LN1003-002",
+      "loanId": "LN1003",
+      "sequence": 2,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-12-09T09:06:00.000Z",
+      "payload": {
+        "riskScore": 81,
+        "riskCategory": "Low",
+        "defaultProbability": 0.1887
+      },
+      "txHash": "0x7bf674ed47035754fcab5c9b167f8b5423e567ec9b621be5c68a2a63ebd833d2",
+      "blockNumber": 4819210,
+      "previousHash": "0acc7db247bd03196ee7bec74ae064cd4bc464744a9c660c2fa50912f88d1f15",
+      "eventHash": "c5613e455fa8866645914951597b463cee1518170e5d28a6d7a33875f25355ef"
+    },
+    {
+      "eventId": "EVT-LN1004-001",
+      "loanId": "LN1004",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_borrower_3",
+      "actorRole": "borrower",
+      "actorName": "Rohan Kulkarni",
+      "timestamp": "2026-12-09T21:00:00.000Z",
+      "payload": {
+        "requestedAmount": 320000,
+        "tenureMonths": 36,
+        "purpose": "Working Capital Consolidation"
+      },
+      "txHash": "0xee3360555c1c2388f836b6cc68d95e41a3c8c4f66ee5eac05940221ddac0b91e",
+      "blockNumber": 4819211,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "c5e1e3dc54ccc3b38e5d9dfc7c56ac3c3ec53479fcf68b436818e56693d59974"
+    },
+    {
+      "eventId": "EVT-LN1004-002",
+      "loanId": "LN1004",
+      "sequence": 2,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-12-09T23:24:00.000Z",
+      "payload": {
+        "riskScore": 12,
+        "riskCategory": "High",
+        "defaultProbability": 0.9282
+      },
+      "txHash": "0x49cf5ea95099c2cf714e8cb253fbbf6502074def2f615d3839b1c9454dfff473",
+      "blockNumber": 4819212,
+      "previousHash": "c5e1e3dc54ccc3b38e5d9dfc7c56ac3c3ec53479fcf68b436818e56693d59974",
+      "eventHash": "f2e069edebcba5e872a1752ffcc4655d8531d9cd99b15e079fbcdfeaf6bbb868"
+    },
+    {
+      "eventId": "EVT-LN1005-001",
+      "loanId": "LN1005",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_borrower_2",
+      "actorRole": "borrower",
+      "actorName": "Priya Nair",
+      "timestamp": "2026-11-25T09:00:00.000Z",
+      "payload": {
+        "requestedAmount": 60000,
+        "tenureMonths": 6
+      },
+      "txHash": "0x69678cc7ac33522f9c05821a2e80648f8b8915ed5d36736fba69d599240f9b8b",
+      "blockNumber": 4819213,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "4271070c38569bc1bd47cf6ac10f57890b3704c3cf981d7245c7ad4bf7421711"
+    },
+    {
+      "eventId": "EVT-LN1005-002",
+      "loanId": "LN1005",
+      "sequence": 2,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-11-25T11:24:00.000Z",
+      "payload": {
+        "riskScore": 98,
+        "riskCategory": "Low"
+      },
+      "txHash": "0xabf9d622002894ff52438cb995b5bbc413516ccd3a058efcf07ebe4aad7296e6",
+      "blockNumber": 4819214,
+      "previousHash": "4271070c38569bc1bd47cf6ac10f57890b3704c3cf981d7245c7ad4bf7421711",
+      "eventHash": "d3478bcd3346786594084c6ab9d04f8bd845c656f8955142e8fd175da150e52d"
+    },
+    {
+      "eventId": "EVT-LN1005-003",
+      "loanId": "LN1005",
+      "sequence": 3,
+      "eventType": "LENDER_DECISION_RECORDED",
+      "actorId": "usr_lender_1",
+      "actorRole": "lender",
+      "actorName": "Ananya Verma",
+      "timestamp": "2026-11-25T21:00:00.000Z",
+      "payload": {
+        "decision": "approved",
+        "approvedAmount": 60000,
+        "interestRate": 9.8
+      },
+      "txHash": "0x949332fc3f8f3395fb5994f843863b194300fca0e0cc45427e791fcc46b7a469",
+      "blockNumber": 4819215,
+      "previousHash": "d3478bcd3346786594084c6ab9d04f8bd845c656f8955142e8fd175da150e52d",
+      "eventHash": "063c463b82300d203d302353526aa4aebc391323dcf835e13762d3fb8e8dee8d"
+    },
+    {
+      "eventId": "EVT-LN1005-004",
+      "loanId": "LN1005",
+      "sequence": 4,
+      "eventType": "AGREEMENT_STORED_IPFS",
+      "actorId": "usr_lender_1",
+      "actorRole": "lender",
+      "actorName": "Ananya Verma",
+      "timestamp": "2026-11-25T23:24:00.000Z",
+      "payload": {
+        "cid": "bafkreigtqwntk4o3lt5izpbhs3xujoozkpp6yoxcdamm32tad6ovupwsai",
+        "contentHash": "d3859b3571db5cfa8cbc2796ef44b9d953dfec3ae21818cdea601f9d5a3ed202"
+      },
+      "txHash": "0xf258bdd2d042e2579d8f0237d5c2cc20e9eea5a401ee41efd9192c6a82c67d48",
+      "blockNumber": 4819216,
+      "previousHash": "063c463b82300d203d302353526aa4aebc391323dcf835e13762d3fb8e8dee8d",
+      "eventHash": "6702ae999f5b6146fd598a004c473765ba775c67febb8a306bed485728e78a2e"
+    },
+    {
+      "eventId": "EVT-LN1005-005",
+      "loanId": "LN1005",
+      "sequence": 5,
+      "eventType": "LOAN_DISBURSED",
+      "actorId": "usr_lender_1",
+      "actorRole": "lender",
+      "actorName": "Ananya Verma",
+      "timestamp": "2026-11-26T09:00:00.000Z",
+      "payload": {
+        "disbursedAmount": 60000
+      },
+      "txHash": "0x0bb67c5105edca09bcd763b2605bcdcd97d5ab3f412fbc495a9ccbe78db4adac",
+      "blockNumber": 4819217,
+      "previousHash": "6702ae999f5b6146fd598a004c473765ba775c67febb8a306bed485728e78a2e",
+      "eventHash": "b432a59450096326999fe2a6adc4946ec93a1ff97e9d5795e74c1c3e10faa396"
+    },
+    {
+      "eventId": "EVT-LN1005-006",
+      "loanId": "LN1005",
+      "sequence": 6,
+      "eventType": "LOAN_COMPLETED",
+      "actorId": "usr_borrower_2",
+      "actorRole": "borrower",
+      "actorName": "Priya Nair",
+      "timestamp": "2026-12-07T09:00:00.000Z",
+      "payload": {
+        "totalRepaid": 61726
+      },
+      "txHash": "0x6700efafa8fd68ace6a8ae894fe701ebaa4862bf18bd764913d14919f0916f53",
+      "blockNumber": 4819218,
+      "previousHash": "b432a59450096326999fe2a6adc4946ec93a1ff97e9d5795e74c1c3e10faa396",
+      "eventHash": "5b5d53bcc5c44b7d4dd85751810b9db62858bb51df08ad11af332bf1e1031546"
+    },
+    {
+      "eventId": "EVT-LN1004-003",
+      "loanId": "LN1004",
+      "sequence": 3,
+      "eventType": "LENDER_DECISION_RECORDED",
+      "actorId": "usr_1797580289837_jw8ax",
+      "actorRole": "lender",
+      "actorName": "mounika",
+      "timestamp": "2026-12-18T07:54:08.578Z",
+      "payload": {
+        "decision": "rejected",
+        "reason": "Elevated default probability and debt-to-income ratio exceed institutional risk ceiling."
+      },
+      "txHash": "0xa4af43d6bc3186d1bdbf8281b41b87b7c135de6a03c49877172784c4f29ff43b",
+      "blockNumber": 4819226,
+      "previousHash": "f2e069edebcba5e872a1752ffcc4655d8531d9cd99b15e079fbcdfeaf6bbb868",
+      "eventHash": "754e72e14bc9a4edae6ac324b7092ddeed1fb0dedd9ee4b5945862ff05d6ec81"
+    },
+    {
+      "eventId": "EVT-LN1006-001",
+      "loanId": "LN1006",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_1797579927733_qusc6",
+      "actorRole": "borrower",
+      "actorName": "pavani",
+      "timestamp": "2026-12-18T07:48:31.303Z",
+      "payload": {
+        "requestedAmount": 20000,
+        "tenureMonths": 40,
+        "monthlyIncome": 40000,
+        "purpose": "Educational"
+      },
+      "txHash": "0x310f365a9740c33bdeb0f9e4366833f22df9944923b53f8abc5af84c51ed35a7",
+      "blockNumber": 4819220,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "a4126fd70a898ddd74ae110d0b32e5f75456cf59dcee1e848fd96743a36b256e"
+    },
+    {
+      "eventId": "EVT-LN1006-002",
+      "loanId": "LN1006",
+      "sequence": 2,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-12-18T07:48:31.304Z",
+      "payload": {
+        "riskScore": 98,
+        "riskCategory": "Low",
+        "defaultProbability": 0.011,
+        "algorithm": "Logistic Regression (L2 Regularized)"
+      },
+      "txHash": "0xd50900e74e6e9ff6f41828a6557eb21f3ef44d68a4e0082e3ab175351c2a811e",
+      "blockNumber": 4819221,
+      "previousHash": "a4126fd70a898ddd74ae110d0b32e5f75456cf59dcee1e848fd96743a36b256e",
+      "eventHash": "7e22a517b73b7c1c8ce4769def2ae3379ced93be7dd695eab7d215f52eb82979"
+    },
+    {
+      "eventId": "EVT-LN1006-003",
+      "loanId": "LN1006",
+      "sequence": 3,
+      "eventType": "LENDER_DECISION_RECORDED",
+      "actorId": "usr_1797580289837_jw8ax",
+      "actorRole": "lender",
+      "actorName": "mounika",
+      "timestamp": "2026-12-18T07:52:27.338Z",
+      "payload": {
+        "decision": "approved",
+        "approvedAmount": 20000,
+        "interestRate": 9.7,
+        "tenureMonths": 40,
+        "reason": "Borrower cashflow and model risk score satisfy underwriting guidelines."
+      },
+      "txHash": "0x4b30bc1c4597537e26497e8d2154662c2e402829781df8b965f0163087c827ec",
+      "blockNumber": 4819222,
+      "previousHash": "7e22a517b73b7c1c8ce4769def2ae3379ced93be7dd695eab7d215f52eb82979",
+      "eventHash": "19444909f590483a0620fd2014a91003986b5cc3879c44f958072f12fb997c3a"
+    },
+    {
+      "eventId": "EVT-LN1006-004",
+      "loanId": "LN1006",
+      "sequence": 4,
+      "eventType": "SMART_CONTRACT_CREATED",
+      "actorId": "usr_1797580289837_jw8ax",
+      "actorRole": "lender",
+      "actorName": "mounika",
+      "timestamp": "2026-12-18T07:52:27.339Z",
+      "payload": {
+        "contractAddress": "0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8",
+        "method": "approveLoan",
+        "approvedAmount": 20000,
+        "totalRepayable": 23487
+      },
+      "txHash": "0x2ec83c8ac9f1c7019395e3a72d03883cd09003a3e1bc0aa159b31df26bf786ca",
+      "blockNumber": 4819223,
+      "previousHash": "19444909f590483a0620fd2014a91003986b5cc3879c44f958072f12fb997c3a",
+      "eventHash": "10278e1f569371671b11ed79cb835e910d16d739ccafee896e4508cbea027119"
+    },
+    {
+      "eventId": "EVT-LN1006-005",
+      "loanId": "LN1006",
+      "sequence": 5,
+      "eventType": "AGREEMENT_STORED_IPFS",
+      "actorId": "usr_1797580289837_jw8ax",
+      "actorRole": "lender",
+      "actorName": "mounika",
+      "timestamp": "2026-12-18T07:52:27.340Z",
+      "payload": {
+        "cid": "bafkreievr5c3yxs3k4rj3rvl3t4v5cwuifir7tgj6rxoqjn3i75bhf7wzu",
+        "contentHash": "958f45bc5e5b57229dc6abdcf95e8ad441511fccc9f46ee825bb47fa1397f6cd",
+        "filename": "LN1006_smart_loan_agreement.txt"
+      },
+      "txHash": "0x530ef535607f51e83bb3cfbc04ef3dbfdd2a9fba8d0a08eb73b73d36814b2d70",
+      "blockNumber": 4819224,
+      "previousHash": "10278e1f569371671b11ed79cb835e910d16d739ccafee896e4508cbea027119",
+      "eventHash": "767d3cb15da568ade7c8900412a6af2c950efbed75a5463e868e769b8b93e249"
+    },
+    {
+      "eventId": "EVT-LN1006-006",
+      "loanId": "LN1006",
+      "sequence": 6,
+      "eventType": "LOAN_DISBURSED",
+      "actorId": "usr_1797580289837_jw8ax",
+      "actorRole": "lender",
+      "actorName": "mounika",
+      "timestamp": "2026-12-18T07:52:33.548Z",
+      "payload": {
+        "method": "disburseLoan",
+        "disbursedAmount": 20000,
+        "contractAddress": "0x7F9c4A2E81B3d905F6e12a4B88C3D19A0E4b21D8"
+      },
+      "txHash": "0x0cdc33c334ff461701a112e07c13479000a5b1f52fdc11d0fe4168ff31ac286a",
+      "blockNumber": 4819225,
+      "previousHash": "767d3cb15da568ade7c8900412a6af2c950efbed75a5463e868e769b8b93e249",
+      "eventHash": "19895d139c829c463851da6b21ef8d0595723cfb4bc510b5101999267ff3ab9b"
+    },
+    {
+      "eventId": "EVT-LN1006-007",
+      "loanId": "LN1006",
+      "sequence": 7,
+      "eventType": "REPAYMENT_RECEIVED",
+      "actorId": "usr_1797579927733_qusc6",
+      "actorRole": "borrower",
+      "actorName": "pavani",
+      "timestamp": "2026-12-18T07:59:24.385Z",
+      "payload": {
+        "method": "recordRepayment",
+        "amount": 587,
+        "installmentsSettled": [
+          1
+        ],
+        "remainingBalance": 22900
+      },
+      "txHash": "0xd06474beeef1ce78e35344e8f7b0d342fd3922257e6ba19185f75102ea2f6850",
+      "blockNumber": 4819227,
+      "previousHash": "19895d139c829c463851da6b21ef8d0595723cfb4bc510b5101999267ff3ab9b",
+      "eventHash": "b21eae4eb11f869bfb7c75e01ba1258c3b073eee7c403b42e87e26ba6a175e9c"
+    },
+    {
+      "eventId": "EVT-LN1006-008",
+      "loanId": "LN1006",
+      "sequence": 8,
+      "eventType": "REPAYMENT_RECEIVED",
+      "actorId": "usr_1797579927733_qusc6",
+      "actorRole": "borrower",
+      "actorName": "pavani",
+      "timestamp": "2026-12-18T07:59:34.392Z",
+      "payload": {
+        "method": "recordRepayment",
+        "amount": 587,
+        "installmentsSettled": [
+          2
+        ],
+        "remainingBalance": 22313
+      },
+      "txHash": "0x014f03aeb648f7bea37eea23635991eb5215dd62c99edd8551bc0e7b361b91d9",
+      "blockNumber": 4819228,
+      "previousHash": "b21eae4eb11f869bfb7c75e01ba1258c3b073eee7c403b42e87e26ba6a175e9c",
+      "eventHash": "5cb6c5c0fa55267363b753c8f18cac6089dec5f442bf0fd2ec252dbde57e422b"
+    },
+    {
+      "eventId": "EVT-LN1007-001",
+      "loanId": "LN1007",
+      "sequence": 1,
+      "eventType": "APPLICATION_SUBMITTED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-18T08:21:23.644Z",
+      "payload": {
+        "requestedAmount": 150000,
+        "tenureMonths": 18,
+        "monthlyIncome": 85000,
+        "purpose": "Verification Upload Test",
+        "attachedDocumentCount": 1
+      },
+      "txHash": "0x8651fb2b187c13b53cdc0403798f9a3c7adf545e40e19b61df7663d94a32c24e",
+      "blockNumber": 4819229,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "eventHash": "8162d779589f77b0281c9e3c16d3db5961010d37f9ebe306c61bafabd8ed48bf"
+    },
+    {
+      "eventId": "EVT-LN1007-002",
+      "loanId": "LN1007",
+      "sequence": 2,
+      "eventType": "BORROWER_DOCUMENTS_PINNED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-18T08:21:23.646Z",
+      "payload": {
+        "documents": [
+          {
+            "documentType": "Identity Proof",
+            "filename": "pan_demo.txt",
+            "cid": "bafkreihjy2zeeyg3c2xy2puhw5dinpndzqbqyzcevasoatyql62lnb4m3y",
+            "contentHash": "e9c6b24260db16af8d3e87b74686bda3cc030c6444a824e04f105fb4b6878cde"
+          }
+        ]
+      },
+      "txHash": "0x65271e3a791dc0ff11dd8c5e275f0fe684c180eaa45845b60dc92bbddb5cb5f9",
+      "blockNumber": 4819230,
+      "previousHash": "8162d779589f77b0281c9e3c16d3db5961010d37f9ebe306c61bafabd8ed48bf",
+      "eventHash": "f7001d99c598e9c1ebab7ad3901298a0e8ce7135d83df3e44d70740c98843af3"
+    },
+    {
+      "eventId": "EVT-LN1007-003",
+      "loanId": "LN1007",
+      "sequence": 3,
+      "eventType": "AI_ASSESSMENT_COMPLETED",
+      "actorId": "ml_engine",
+      "actorRole": "system",
+      "actorName": "FinChain Risk Engine",
+      "timestamp": "2026-12-18T08:21:23.647Z",
+      "payload": {
+        "riskScore": 97,
+        "riskCategory": "Low",
+        "defaultProbability": 0.0256,
+        "algorithm": "Logistic Regression (L2 Regularized)"
+      },
+      "txHash": "0xc600c0f0286bb756ddcb4bdcd8499420ef8d11bb8e81be95ac22779a56b17f3c",
+      "blockNumber": 4819231,
+      "previousHash": "f7001d99c598e9c1ebab7ad3901298a0e8ce7135d83df3e44d70740c98843af3",
+      "eventHash": "55d028e7197f66aa74e27bd83d435bc05d70bbd780747fbea4e893e010c40f0b"
+    },
+    {
+      "eventId": "EVT-LN1001-008",
+      "loanId": "LN1001",
+      "sequence": 8,
+      "eventType": "REPAYMENT_RECEIVED",
+      "actorId": "usr_borrower_1",
+      "actorRole": "borrower",
+      "actorName": "Aarav Mehta",
+      "timestamp": "2026-12-18T08:33:19.169Z",
+      "payload": {
+        "method": "recordRepayment",
+        "paymentRail": "PhonePe UPI",
+        "upiId": "aarav@ybl",
+        "upiReference": "UPIE97A4C8A1FD7",
+        "amount": 15867,
+        "installmentsSettled": [
+          3
+        ],
+        "remainingBalance": 142800
+      },
+      "txHash": "0x8c31ce5359da51f20776520380350e7503a86ac0b5bec3f3c1a0989154208324",
+      "blockNumber": 4819232,
+      "previousHash": "c989580411f0af5cb86842f9fba7e06633554fd6c986680a77b29699fa9f2a52",
+      "eventHash": "c07ab0c0a83170acf2502839c99737fa68a5de97bcbbc76ad6fc286c837720a9"
+    },
+    {
+      "eventId": "EVT-LN1006-009",
+      "loanId": "LN1006",
+      "sequence": 9,
+      "eventType": "REPAYMENT_RECEIVED",
+      "actorId": "usr_1797579927733_qusc6",
+      "actorRole": "borrower",
+      "actorName": "pavani",
+      "timestamp": "2026-12-18T09:05:21.049Z",
+      "payload": {
+        "method": "recordRepayment",
+        "paymentRail": "Smart Contract Wallet",
+        "amount": 587,
+        "installmentsSettled": [
+          3
+        ],
+        "remainingBalance": 21726
+      },
+      "txHash": "0x375e74e137677b149ad1da3d615147132ef20421f4d1352799f17defb4d581bf",
+      "blockNumber": 4819233,
+      "previousHash": "5cb6c5c0fa55267363b753c8f18cac6089dec5f442bf0fd2ec252dbde57e422b",
+      "eventHash": "d2f480b9fa9c2855ee092a62d87a36aa58eedc616d23115e73b79eec8b1f7ec5"
+    }
+  ],
+  "notifications": [
+    {
+      "userId": "usr_1797579927733_qusc6",
+      "loanId": "LN1006",
+      "title": "Repayment Recorded for LN1006",
+      "message": "Demo repayment of ₹587 via Smart Contract Wallet confirmed. Remaining balance: ₹21,726.",
+      "type": "success",
+      "id": "NTF-1797584721080-95jg",
+      "read": true,
+      "createdAt": "2026-12-18T09:05:21.080Z"
+    },
+    {
+      "userId": "usr_borrower_1",
+      "loanId": "LN1001",
+      "title": "Repayment Recorded for LN1001",
+      "message": "Demo repayment of ₹15,867 via PhonePe UPI (UPIE97A4C8A1FD7) confirmed. Remaining balance: ₹1,42,800.",
+      "type": "success",
+      "id": "NTF-1797582799191-6r73",
+      "read": false,
+      "createdAt": "2026-12-18T08:33:19.191Z"
+    },
+    {
+      "userId": "usr_1797580289837_jw8ax",
+      "loanId": "LN1007",
+      "title": "New Application LN1007",
+      "message": "Aarav Mehta requested ₹1,50,000 (Low Risk).",
+      "type": "info",
+      "id": "NTF-1797582083670-cstm",
+      "read": true,
+      "createdAt": "2026-12-18T08:21:23.670Z"
+    },
+    {
+      "userId": "usr_lender_1",
+      "loanId": "LN1007",
+      "title": "New Application LN1007",
+      "message": "Aarav Mehta requested ₹1,50,000 (Low Risk).",
+      "type": "info",
+      "id": "NTF-1797582083669-7qye",
+      "read": false,
+      "createdAt": "2026-12-18T08:21:23.669Z"
+    },
+    {
+      "userId": "usr_borrower_1",
+      "loanId": "LN1007",
+      "title": "Application LN1007 Submitted",
+      "message": "AI Risk Score: 97/100 (Low Risk). Pending lender review.",
+      "type": "info",
+      "id": "NTF-1797582083648-3hfa",
+      "read": false,
+      "createdAt": "2026-12-18T08:21:23.648Z"
+    },
+    {
+      "userId": "usr_1797579927733_qusc6",
+      "loanId": "LN1006",
+      "title": "Repayment Recorded for LN1006",
+      "message": "Demo repayment of ₹587 confirmed. Remaining balance: ₹22,313.",
+      "type": "success",
+      "id": "NTF-1797580774395-5b4c",
+      "read": true,
+      "createdAt": "2026-12-18T07:59:34.395Z"
+    },
+    {
+      "userId": "usr_1797579927733_qusc6",
+      "loanId": "LN1006",
+      "title": "Repayment Recorded for LN1006",
+      "message": "Demo repayment of ₹587 confirmed. Remaining balance: ₹22,900.",
+      "type": "success",
+      "id": "NTF-1797580764388-ohxe",
+      "read": false,
+      "createdAt": "2026-12-18T07:59:24.388Z"
+    },
+    {
+      "userId": "usr_borrower_3",
+      "loanId": "LN1004",
+      "title": "Application LN1004 Declined",
+      "message": "Lender reason: Elevated default probability and debt-to-income ratio exceed institutional risk ceiling.",
+      "type": "error",
+      "id": "NTF-1797580448578-usj0",
+      "read": false,
+      "createdAt": "2026-12-18T07:54:08.578Z"
+    },
+    {
+      "userId": "usr_1797579927733_qusc6",
+      "loanId": "LN1006",
+      "title": "Funds Disbursed (Demo) for LN1006",
+      "message": "₹20,000 simulated disbursement recorded on FinChain Sepolia Testnet.",
+      "type": "success",
+      "id": "NTF-1797580353549-i847",
+      "read": false,
+      "createdAt": "2026-12-18T07:52:33.549Z"
+    },
+    {
+      "userId": "usr_1797579927733_qusc6",
+      "loanId": "LN1006",
+      "title": "Loan LN1006 Approved",
+      "message": "Approved for ₹20,000 at 9.7% APR. Agreement anchored on IPFS (bafkreievr5c3y…).",
+      "type": "success",
+      "id": "NTF-1797580347341-nm9b",
+      "read": false,
+      "createdAt": "2026-12-18T07:52:27.341Z"
+    },
+    {
+      "userId": "usr_lender_1",
+      "loanId": "LN1006",
+      "title": "New Application LN1006",
+      "message": "pavani requested ₹20,000 (Low Risk).",
+      "type": "info",
+      "id": "NTF-1797580111306-k76a",
+      "read": false,
+      "createdAt": "2026-12-18T07:48:31.306Z"
+    },
+    {
+      "userId": "usr_1797579927733_qusc6",
+      "loanId": "LN1006",
+      "title": "Application LN1006 Submitted",
+      "message": "AI Risk Score: 98/100 (Low Risk). Pending lender review.",
+      "type": "info",
+      "id": "NTF-1797580111305-zt7c",
+      "read": false,
+      "createdAt": "2026-12-18T07:48:31.305Z"
+    },
+    {
+      "id": "NTF-001",
+      "userId": "usr_borrower_1",
+      "loanId": "LN1001",
+      "title": "Repayment #2 Confirmed",
+      "message": "Installment #2 for LN1001 was recorded on the smart contract ledger.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-09T09:00:00.000Z"
+    },
+    {
+      "id": "NTF-002",
+      "userId": "usr_borrower_1",
+      "loanId": "LN1002",
+      "title": "AI Risk Assessment Ready",
+      "message": "Your application LN1002 completed ML credit risk evaluation and awaits lender review.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "NTF-003",
+      "userId": "usr_lender_1",
+      "loanId": "LN1002",
+      "title": "3 Applications Awaiting Review",
+      "message": "LN1002, LN1003, and LN1004 have completed AI underwriting and await lender decision.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-09T23:24:00.000Z"
+    }
+  ],
+  "auditReports": [
+    {
+      "reportId": "AUD-2026-004",
+      "loanId": "LN1001",
+      "auditorId": "usr_1797580557248_95w31",
+      "auditorName": "shiva",
+      "generatedAt": "2026-12-18T07:58:31.388Z",
+      "overallStatus": "VALID",
+      "totalEventsChecked": 7,
+      "documentsVerified": 1,
+      "inconsistencies": [],
+      "summary": "Verified 7 hash-linked events and 1 IPFS document reference(s) for LN1001 with zero discrepancies."
+    },
+    {
+      "reportId": "AUD-2026-003",
+      "loanId": "LN1001",
+      "auditorId": "usr_1797580557248_95w31",
+      "auditorName": "shiva",
+      "generatedAt": "2026-12-18T07:58:17.559Z",
+      "overallStatus": "VALID",
+      "totalEventsChecked": 7,
+      "documentsVerified": 1,
+      "inconsistencies": [],
+      "summary": "Verified 7 hash-linked events and 1 IPFS document reference(s) for LN1001 with zero discrepancies."
+    },
+    {
+      "reportId": "AUD-2026-002",
+      "loanId": "LN1001",
+      "auditorId": "usr_1797580557248_95w31",
+      "auditorName": "shiva",
+      "generatedAt": "2026-12-18T07:58:13.209Z",
+      "overallStatus": "VALID",
+      "totalEventsChecked": 7,
+      "documentsVerified": 1,
+      "inconsistencies": [],
+      "summary": "Verified 7 hash-linked events and 1 IPFS document reference(s) for LN1001 with zero discrepancies."
+    },
+    {
+      "reportId": "AUD-2026-001",
+      "loanId": "LN1001",
+      "auditorId": "usr_auditor_1",
+      "auditorName": "Vikram Deshmukh",
+      "generatedAt": "2026-12-09T21:00:00.000Z",
+      "overallStatus": "VALID",
+      "totalEventsChecked": 7,
+      "documentsVerified": 1,
+      "inconsistencies": [],
+      "summary": "All 7 SHA-256 event hashes and IPFS loan agreement CID verified without anomalies."
+    }
+  ],
+  "tamperSnapshots": {},
+  "nextBlockNumber": 4819234,
+  "nextLoanNumericId": 1010
+}

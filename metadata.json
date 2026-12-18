@@ -1,0 +1,6 @@
+{
+  "name": "FinChain Forge",
+  "description": "AI-Powered Blockchain-Based Smart Lending and Financial Trust Platform connecting Borrowers, Lenders, and Auditors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
