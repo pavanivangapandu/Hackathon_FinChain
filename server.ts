@@ -7,6 +7,7 @@ import type {
   EmploymentType,
   IpfsDocument,
   Loan,
+  PublicUser,
   RepaymentHistory,
   RepaymentMethod,
   UserRole,
@@ -51,6 +52,32 @@ function isPositiveFiniteNumber(val: unknown): val is number {
   return typeof val === 'number' && Number.isFinite(val) && val > 0;
 }
 
+function isValidPhone(phone: string): boolean {
+  const digits = phone.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15 && /^[0-9+\-\s()]{8,24}$/.test(phone.trim());
+}
+
+function isValidAvatarDataUrl(val: unknown): val is string {
+  if (typeof val !== 'string') return false;
+  const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(val);
+  if (!match) return false;
+  const bytes = Buffer.from(match[2], 'base64');
+  return bytes.length > 0 && bytes.length <= 1024 * 1024;
+}
+
+function isLoanVisibleToUser(loan: Loan, user: { id: string; role: UserRole }): boolean {
+  if (user.role === 'auditor') return true;
+  if (user.role === 'borrower') return loan.borrowerId === user.id;
+  if (loan.lenderDecision?.lenderId === user.id) return true;
+  if (
+    (loan.status === 'pending' || loan.status === 'under_review') &&
+    (!loan.targetLenderId || loan.targetLenderId === user.id)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 const ALLOWED_UPLOAD_MIME_TYPES = new Set([
   'application/pdf',
   'image/png',
@@ -60,9 +87,14 @@ const ALLOWED_UPLOAD_MIME_TYPES = new Set([
 const ALLOWED_UPLOAD_DOC_TYPES = new Set([
   'Identity Proof',
   'Income Proof',
+  'Borrower Signature',
   'Supporting Document',
 ]);
-const REQUIRED_UPLOAD_DOC_TYPES = ['Identity Proof', 'Income Proof'] as const;
+const REQUIRED_UPLOAD_DOC_TYPES = [
+  'Identity Proof',
+  'Income Proof',
+  'Borrower Signature',
+] as const;
 const VALID_REPAYMENT_METHODS = new Set<RepaymentMethod>([
   'wallet',
   'upi_phonepe',
@@ -95,7 +127,7 @@ async function startServer() {
 
   // Auth: Register
   app.post('/api/auth/register', (req, res) => {
-    const { name, email, password, role, organization } = req.body ?? {};
+    const { name, email, password, role, organization, phone, address } = req.body ?? {};
     if (typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 80) {
       res.status(400).json({ error: 'Please provide a valid full name (2–80 characters).' });
       return;
@@ -112,6 +144,14 @@ async function startServer() {
       res.status(400).json({ error: 'Role must be borrower, lender, or auditor.' });
       return;
     }
+    if (typeof phone === 'string' && phone.trim().length > 0 && !isValidPhone(phone)) {
+      res.status(400).json({ error: 'Please provide a valid phone number (10–15 digits).' });
+      return;
+    }
+    if (typeof address === 'string' && address.trim().length > 240) {
+      res.status(400).json({ error: 'Address must be 240 characters or fewer.' });
+      return;
+    }
     if (db.findStoredUserByEmail(email.trim())) {
       res.status(409).json({ error: 'An account with this email already exists.' });
       return;
@@ -123,6 +163,8 @@ async function startServer() {
       password,
       role,
       organization: typeof organization === 'string' ? organization.trim().slice(0, 80) : undefined,
+      phone: typeof phone === 'string' && phone.trim() ? phone.trim() : undefined,
+      address: typeof address === 'string' && address.trim() ? address.trim() : undefined,
     });
     const token = signJwt(user);
     res.status(201).json({ token, user });
@@ -150,21 +192,130 @@ async function startServer() {
     res.json({ user: req.user });
   });
 
-  // Loans: List (RBAC filtered)
+  // Profile: Update own contact details & photo
+  app.post('/api/profile', requireAuth, (req: AuthenticatedRequest, res) => {
+    const user = req.user!;
+    const { name, organization, phone, address, avatarDataUrl } = req.body ?? {};
+
+    const patch: {
+      name?: string;
+      organization?: string;
+      phone?: string;
+      address?: string;
+      avatarDataUrl?: string | null;
+    } = {};
+
+    if (name !== undefined) {
+      if (typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 80) {
+        res.status(400).json({ error: 'Full name must be between 2 and 80 characters.' });
+        return;
+      }
+      patch.name = name.trim();
+    }
+    if (organization !== undefined) {
+      if (typeof organization !== 'string' || organization.trim().length > 80) {
+        res.status(400).json({ error: 'Organization must be 80 characters or fewer.' });
+        return;
+      }
+      patch.organization = organization.trim();
+    }
+    if (phone !== undefined) {
+      if (typeof phone !== 'string') {
+        res.status(400).json({ error: 'Invalid phone number format.' });
+        return;
+      }
+      if (phone.trim().length > 0 && !isValidPhone(phone)) {
+        res.status(400).json({ error: 'Please enter a valid phone number (10–15 digits).' });
+        return;
+      }
+      patch.phone = phone.trim();
+    }
+    if (address !== undefined) {
+      if (typeof address !== 'string' || address.trim().length > 240) {
+        res.status(400).json({ error: 'Address must be 240 characters or fewer.' });
+        return;
+      }
+      patch.address = address.trim();
+    }
+    if (avatarDataUrl !== undefined) {
+      if (avatarDataUrl === null || avatarDataUrl === '') {
+        patch.avatarDataUrl = null;
+      } else if (!isValidAvatarDataUrl(avatarDataUrl)) {
+        res.status(400).json({
+          error: 'Profile photo must be a valid PNG, JPG, or WEBP image (max 1 MB).',
+        });
+        return;
+      } else {
+        patch.avatarDataUrl = avatarDataUrl;
+      }
+    }
+
+    const updated = db.updateUserProfile(user.id, patch);
+    if (!updated) {
+      res.status(404).json({ error: 'User account not found.' });
+      return;
+    }
+    res.json({ user: updated });
+  });
+
+  // Directory: List registered lenders for borrower selection
+  app.get('/api/lenders', requireAuth, (_req: AuthenticatedRequest, res) => {
+    const lenders = db
+      .listPublicUsers()
+      .filter((u) => u.role === 'lender')
+      .map((u) => ({
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        role: u.role,
+        organization: u.organization,
+        phone: u.phone,
+        address: u.address,
+        avatarDataUrl: u.avatarDataUrl,
+        walletAddress: u.walletAddress,
+      }));
+    res.json({ lenders });
+  });
+
+  // Directory: Role-scoped participant contact details (phone, address, email, photo)
+  app.get('/api/contacts', requireAuth, (req: AuthenticatedRequest, res) => {
+    const user = req.user!;
+    const state = db.getSnapshot();
+    const allUsers = db.listPublicUsers();
+    const visibleLoanBorrowerIds = new Set(
+      state.loans.filter((l) => isLoanVisibleToUser(l, user)).map((l) => l.borrowerId)
+    );
+
+    const contacts = allUsers.filter((other) => {
+      if (other.id === user.id) return false;
+      if (user.role === 'borrower') {
+        return other.role === 'lender' || other.role === 'auditor';
+      }
+      if (user.role === 'lender') {
+        return (
+          other.role === 'auditor' ||
+          (other.role === 'borrower' && visibleLoanBorrowerIds.has(other.id))
+        );
+      }
+      // Auditor sees all participants
+      return true;
+    });
+
+    res.json({ contacts });
+  });
+
+  // Loans: List (RBAC + per-lender filtered)
   app.get('/api/loans', requireAuth, (req: AuthenticatedRequest, res) => {
     const user = req.user!;
     const state = db.getSnapshot();
-    const visibleLoans =
-      user.role === 'borrower'
-        ? state.loans.filter((l) => l.borrowerId === user.id)
-        : state.loans;
+    const visibleLoans = state.loans.filter((l) => isLoanVisibleToUser(l, user));
     const sorted = [...visibleLoans].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
     res.json({ loans: sorted });
   });
 
-  // Loans: Single Loan + Event History (RBAC checked)
+  // Loans: Single Loan + Event History (RBAC + per-lender checked)
   app.get('/api/loans/:loanId', requireAuth, (req: AuthenticatedRequest, res) => {
     const user = req.user!;
     const state = db.getSnapshot();
@@ -173,8 +324,13 @@ async function startServer() {
       res.status(404).json({ error: 'Loan record not found.' });
       return;
     }
-    if (user.role === 'borrower' && loan.borrowerId !== user.id) {
-      res.status(403).json({ error: 'Borrowers may only view their own loan applications.' });
+    if (!isLoanVisibleToUser(loan, user)) {
+      res.status(403).json({
+        error:
+          user.role === 'borrower'
+            ? 'Borrowers may only view their own loan applications.'
+            : 'Access denied: this loan belongs to another lender portfolio.',
+      });
       return;
     }
     const events = state.loanEvents
@@ -205,13 +361,15 @@ async function startServer() {
         });
         return;
       }
-      if (docType === 'Identity Proof' && cleanMime === 'text/plain') {
+      if ((docType === 'Identity Proof' || docType === 'Borrower Signature') && cleanMime === 'text/plain') {
         res.json({
           valid: false,
           detectedDocumentType: 'Plain Text File',
           confidence: 'high',
           reason:
-            'Plain text files are not accepted for Aadhaar verification. Please upload an Aadhaar Card image (PNG/JPG) or PDF.',
+            docType === 'Identity Proof'
+              ? 'Plain text files are not accepted for Aadhaar verification. Please upload an Aadhaar Card image (PNG/JPG) or PDF.'
+              : 'Plain text files are not accepted for Borrower Signature. Please upload a signature image/PDF or draw your signature on the pad.',
         });
         return;
       }
@@ -228,7 +386,11 @@ async function startServer() {
       try {
         const user = req.user!;
         const outcome = await verifyUploadedDocumentWithGemini({
-          documentType: docType as 'Identity Proof' | 'Income Proof' | 'Supporting Document',
+          documentType: docType as
+            | 'Identity Proof'
+            | 'Income Proof'
+            | 'Borrower Signature'
+            | 'Supporting Document',
           mimeType: cleanMime,
           base64Data: cleanBase64,
           fileBytes,
@@ -267,9 +429,10 @@ async function startServer() {
 
       const idText = `FINCHAIN SYNTHETIC DEMO AADHAAR RECORD\nUIDAI Prototype Identity Proof (Demo Only)\nHolder Name: ${user.name}\nEmail: ${user.email}\nMasked Aadhaar: XXXX XXXX 4829\nStatus: Synthetic Hackathon Sample`;
       const incomeText = `FINCHAIN SYNTHETIC DEMO SALARY STATEMENT\nApplicant: ${user.name}\nDeclared Monthly Income: INR ${safeIncome}\nEmployment Type: ${safeEmp}\nDocument: Synthetic Salary Slip Summary`;
+      const signatureText = `FINCHAIN SYNTHETIC DEMO BORROWER SIGNATURE\nSigner: ${user.name}\nSigned Timestamp: ${new Date().toISOString()}\nStatus: Synthetic Prototype Signature`;
 
       const demoSpecs: Array<{
-        documentType: 'Identity Proof' | 'Income Proof';
+        documentType: 'Identity Proof' | 'Income Proof' | 'Borrower Signature';
         filename: string;
         text: string;
         verifiedLabel: string;
@@ -285,6 +448,12 @@ async function startServer() {
           filename: 'demo_salary_proof.txt',
           text: incomeText,
           verifiedLabel: 'Demo Salary Proof',
+        },
+        {
+          documentType: 'Borrower Signature',
+          filename: 'demo_borrower_signature.txt',
+          text: signatureText,
+          verifiedLabel: 'Demo Signature Sample',
         },
       ];
 
@@ -312,6 +481,9 @@ async function startServer() {
   app.post('/api/loans', requireAuth, requireRole('borrower'), async (req: AuthenticatedRequest, res) => {
     const user = req.user!;
     const {
+      borrowerPhone,
+      borrowerAddress,
+      targetLenderId,
       monthlyIncome,
       existingMonthlyDebt = 0,
       employmentType,
@@ -327,6 +499,23 @@ async function startServer() {
     const parsedAmount = Number(requestedAmount);
     const parsedTenure = Number(tenureMonths);
 
+    if (typeof borrowerPhone !== 'string' || !isValidPhone(borrowerPhone)) {
+      res.status(400).json({ error: 'Please provide a valid phone number (10–15 digits).' });
+      return;
+    }
+    if (typeof borrowerAddress !== 'string' || borrowerAddress.trim().length < 8 || borrowerAddress.trim().length > 240) {
+      res.status(400).json({ error: 'Please provide your residential address (8–240 characters).' });
+      return;
+    }
+    let resolvedLender: PublicUser | null = null;
+    if (typeof targetLenderId === 'string' && targetLenderId.trim().length > 0) {
+      const candidate = db.findUserById(targetLenderId.trim());
+      if (!candidate || candidate.role !== 'lender') {
+        res.status(400).json({ error: 'Selected lender account does not exist.' });
+        return;
+      }
+      resolvedLender = candidate;
+    }
     if (!isPositiveFiniteNumber(parsedIncome) || parsedIncome < 5000) {
       res.status(400).json({ error: 'Monthly income must be at least ₹5,000.' });
       return;
@@ -359,12 +548,12 @@ async function startServer() {
     // Validate required and optional borrower supporting documents BEFORE creating the loan
     if (!Array.isArray(uploadedDocuments) || uploadedDocuments.length === 0) {
       res.status(400).json({
-        error: 'Identity Proof (Aadhaar Card) and Income Proof documents are required to submit a loan application.',
+        error: 'Identity Proof (Aadhaar Card), Income Proof, and Borrower Signature are required to submit a loan application.',
       });
       return;
     }
-    if (uploadedDocuments.length > 3) {
-      res.status(400).json({ error: 'You may attach at most 3 supporting documents per application.' });
+    if (uploadedDocuments.length > 4) {
+      res.status(400).json({ error: 'You may attach at most 4 supporting documents per application.' });
       return;
     }
 
@@ -438,17 +627,23 @@ async function startServer() {
         verificationNote = 'AI Verified (Server-Signed Upload Token)';
       }
       if (!isSignedDemo && !isPreVerified) {
-        if (docType === 'Identity Proof' && mimeType === 'text/plain') {
+        if ((docType === 'Identity Proof' || docType === 'Borrower Signature') && mimeType === 'text/plain') {
           res.status(422).json({
             error:
-              'Identity Proof rejected: Plain text files are not accepted for Aadhaar verification. Upload a genuine Aadhaar Card image (PNG/JPG) or PDF.',
+              docType === 'Identity Proof'
+                ? 'Identity Proof rejected: Plain text files are not accepted for Aadhaar verification. Upload a genuine Aadhaar Card image (PNG/JPG) or PDF.'
+                : 'Borrower Signature rejected: Plain text files are not accepted for signature verification. Upload a signature image/PDF or draw on the pad.',
           });
           return;
         }
         let outcome: DocumentVerificationOutcome;
         try {
           outcome = await verifyUploadedDocumentWithGemini({
-            documentType: docType as 'Identity Proof' | 'Income Proof' | 'Supporting Document',
+            documentType: docType as
+              | 'Identity Proof'
+              | 'Income Proof'
+              | 'Borrower Signature'
+              | 'Supporting Document',
             mimeType,
             base64Data,
             fileBytes,
@@ -489,11 +684,17 @@ async function startServer() {
     for (const reqDocType of REQUIRED_UPLOAD_DOC_TYPES) {
       if (!seenDocTypes.has(reqDocType)) {
         res.status(400).json({
-          error: `Missing required document: ${reqDocType}. Please upload both Identity Proof (Aadhaar Card) and Income Proof.`,
+          error: `Missing required document: ${reqDocType}. Please upload Aadhaar Card, Income Proof, and Borrower Signature.`,
         });
         return;
       }
     }
+
+    // Keep borrower profile phone/address synced when supplied on application
+    const updatedProfile = db.updateUserProfile(user.id, {
+      phone: borrowerPhone.trim(),
+      address: borrowerAddress.trim(),
+    });
 
     const state = db.getSnapshot();
     const loanId = `LN${state.nextLoanNumericId++}`;
@@ -528,6 +729,11 @@ async function startServer() {
       borrowerId: user.id,
       borrowerName: user.name,
       borrowerEmail: user.email,
+      borrowerPhone: borrowerPhone.trim(),
+      borrowerAddress: borrowerAddress.trim(),
+      ...(resolvedLender
+        ? { targetLenderId: resolvedLender.id, targetLenderName: resolvedLender.name }
+        : {}),
       monthlyIncome: parsedIncome,
       existingMonthlyDebt: parsedDebt,
       employmentType,
@@ -557,6 +763,9 @@ async function startServer() {
         tenureMonths: parsedTenure,
         monthlyIncome: parsedIncome,
         purpose: newLoan.loanPurpose,
+        borrowerPhone: newLoan.borrowerPhone,
+        borrowerAddress: newLoan.borrowerAddress,
+        ...(resolvedLender ? { targetLenderName: resolvedLender.name } : {}),
         attachedDocumentCount: validatedDocs.length,
       },
     });
@@ -601,20 +810,22 @@ async function startServer() {
       type: 'info',
     });
 
-    state.users
-      .filter((u) => u.role === 'lender')
-      .forEach((lender) => {
-        db.addNotification({
-          userId: lender.id,
-          loanId,
-          title: `New Application ${loanId}`,
-          message: `${user.name} requested ₹${parsedAmount.toLocaleString('en-IN')} (${aiAssessment.riskCategory} Risk).`,
-          type: 'info',
-        });
+    const targetLenders = resolvedLender
+      ? [resolvedLender]
+      : state.users.filter((u) => u.role === 'lender');
+
+    targetLenders.forEach((lender) => {
+      db.addNotification({
+        userId: lender.id,
+        loanId,
+        title: `New Application ${loanId}`,
+        message: `${user.name} requested ₹${parsedAmount.toLocaleString('en-IN')} (${aiAssessment.riskCategory} Risk).`,
+        type: 'info',
       });
+    });
 
     const events = state.loanEvents.filter((e) => e.loanId === loanId);
-    res.status(201).json({ loan: newLoan, events });
+    res.status(201).json({ loan: newLoan, events, user: updatedProfile ?? user });
   });
 
   // Loans: Approve or Reject (Lender ONLY — Smart Contract enforced)
@@ -628,6 +839,13 @@ async function startServer() {
       const loan = state.loans.find((l) => l.loanId === req.params.loanId);
       if (!loan) {
         res.status(404).json({ error: 'Loan not found.' });
+        return;
+      }
+
+      if (loan.targetLenderId && loan.targetLenderId !== user.id) {
+        res.status(403).json({
+          error: `Access denied: loan ${loan.loanId} was submitted specifically to ${loan.targetLenderName ?? 'another lender'}.`,
+        });
         return;
       }
 
@@ -829,6 +1047,12 @@ async function startServer() {
       const loan = state.loans.find((l) => l.loanId === req.params.loanId);
       if (!loan) {
         res.status(404).json({ error: 'Loan not found.' });
+        return;
+      }
+      if (loan.lenderDecision && loan.lenderDecision.lenderId !== user.id) {
+        res.status(403).json({
+          error: `Smart contract revert: only underwriting lender ${loan.lenderDecision.lenderName} may disburse ${loan.loanId}.`,
+        });
         return;
       }
       if (loan.status !== 'approved' || !loan.smartContract) {
@@ -1043,7 +1267,7 @@ async function startServer() {
     }
   );
 
-  // Verify Blockchain & IPFS chain for a loan (RBAC checked)
+  // Verify Blockchain & IPFS chain for a loan (RBAC + per-lender checked)
   app.get('/api/loans/:loanId/verify', requireAuth, (req: AuthenticatedRequest, res) => {
     const user = req.user!;
     const state = db.getSnapshot();
@@ -1052,8 +1276,13 @@ async function startServer() {
       res.status(404).json({ error: 'Loan not found.' });
       return;
     }
-    if (user.role === 'borrower' && loan.borrowerId !== user.id) {
-      res.status(403).json({ error: 'Borrowers may only verify their own loan records.' });
+    if (!isLoanVisibleToUser(loan, user)) {
+      res.status(403).json({
+        error:
+          user.role === 'borrower'
+            ? 'Borrowers may only verify their own loan records.'
+            : 'Access denied: this loan belongs to another lender portfolio.',
+      });
       return;
     }
     const events = state.loanEvents.filter((e) => e.loanId === loan.loanId);
@@ -1081,7 +1310,7 @@ async function startServer() {
       res.status(404).json({ error: 'Document CID not found in decentralized storage.' });
       return;
     }
-    if (user.role === 'borrower' && ownerLoan.borrowerId !== user.id) {
+    if (!isLoanVisibleToUser(ownerLoan, user)) {
       res.status(403).json({ error: 'Access denied to this loan agreement.' });
       return;
     }
@@ -1100,15 +1329,12 @@ async function startServer() {
     });
   });
 
-  // List blockchain events (RBAC scoped)
+  // List blockchain events (RBAC + per-lender scoped)
   app.get('/api/events', requireAuth, (req: AuthenticatedRequest, res) => {
     const user = req.user!;
     const state = db.getSnapshot();
     const allowedLoanIds = new Set(
-      (user.role === 'borrower'
-        ? state.loans.filter((l) => l.borrowerId === user.id)
-        : state.loans
-      ).map((l) => l.loanId)
+      state.loans.filter((l) => isLoanVisibleToUser(l, user)).map((l) => l.loanId)
     );
     const events = state.loanEvents
       .filter((e) => allowedLoanIds.has(e.loanId))

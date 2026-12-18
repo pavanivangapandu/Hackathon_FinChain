@@ -9,6 +9,7 @@ import {
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
+  User as UserIcon,
 } from 'lucide-react';
 import type {
   AuditReport,
@@ -29,11 +30,13 @@ import {
 } from '../lib/format.ts';
 import { IpfsDocumentModal } from './SharedInspectors.tsx';
 import { type NavItem, WorkspaceShell } from './WorkspaceShell.tsx';
+import { ProfileAndDirectoryPanel } from './ProfileAndDirectoryPanel.tsx';
 import { useI18n } from '../i18n/I18nContext.tsx';
 
 interface AuditorDashboardProps {
   user: PublicUser;
   token: string;
+  onUserUpdated: (updated: PublicUser) => void;
   onSignOut: () => void;
 }
 
@@ -47,7 +50,12 @@ interface AuditOverviewPayload {
   verifications: TamperVerificationResult[];
 }
 
-export const AuditorDashboard: React.FC<AuditorDashboardProps> = ({ user, token, onSignOut }) => {
+export const AuditorDashboard: React.FC<AuditorDashboardProps> = ({
+  user,
+  token,
+  onUserUpdated,
+  onSignOut,
+}) => {
   const { t } = useI18n();
 
   const navItems: NavItem[] = [
@@ -56,6 +64,7 @@ export const AuditorDashboard: React.FC<AuditorDashboardProps> = ({ user, token,
     { id: 'verification', label: t('tab.blockchainVerify'), icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'documents', label: t('tab.docVerify'), icon: <FileCheck2 className="w-4 h-4" /> },
     { id: 'reports', label: t('tab.auditReports'), icon: <FileSpreadsheet className="w-4 h-4" /> },
+    { id: 'profile', label: t('tab.profile'), icon: <UserIcon className="w-4 h-4" /> },
   ];
   const [activeTab, setActiveTab] = useState('overview');
   const [overview, setOverview] = useState<AuditOverviewPayload | null>(null);
@@ -731,6 +740,15 @@ export const AuditorDashboard: React.FC<AuditorDashboardProps> = ({ user, token,
                 ))}
               </div>
             </div>
+          )}
+
+          {/* PROFILE & CONTACT DIRECTORY */}
+          {activeTab === 'profile' && (
+            <ProfileAndDirectoryPanel
+              user={user}
+              token={token}
+              onUserUpdated={onUserUpdated}
+            />
           )}
         </>
       )}

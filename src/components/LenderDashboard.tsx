@@ -7,8 +7,11 @@ import {
   CreditCard,
   FileText,
   LayoutDashboard,
+  MapPin,
+  Phone,
   Scale,
   Send,
+  User as UserIcon,
   XCircle,
 } from 'lucide-react';
 import type { Loan, LoanEvent, NotificationItem, PublicUser } from '../types.ts';
@@ -31,15 +34,22 @@ import {
   SmartContractModal,
 } from './SharedInspectors.tsx';
 import { type NavItem, WorkspaceShell } from './WorkspaceShell.tsx';
+import { ProfileAndDirectoryPanel } from './ProfileAndDirectoryPanel.tsx';
 import { useI18n } from '../i18n/I18nContext.tsx';
 
 interface LenderDashboardProps {
   user: PublicUser;
   token: string;
+  onUserUpdated: (updated: PublicUser) => void;
   onSignOut: () => void;
 }
 
-export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, onSignOut }) => {
+export const LenderDashboard: React.FC<LenderDashboardProps> = ({
+  user,
+  token,
+  onUserUpdated,
+  onSignOut,
+}) => {
   const { t } = useI18n();
 
   const navItems: NavItem[] = [
@@ -49,6 +59,7 @@ export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, o
     { id: 'contracts', label: t('tab.contracts'), icon: <Code2 className="w-4 h-4" /> },
     { id: 'repayments', label: t('tab.repaymentMonitoring'), icon: <CreditCard className="w-4 h-4" /> },
     { id: 'transactions', label: t('tab.transactionsDocs'), icon: <Activity className="w-4 h-4" /> },
+    { id: 'profile', label: t('tab.profile'), icon: <UserIcon className="w-4 h-4" /> },
   ];
   const [activeTab, setActiveTab] = useState('overview');
   const [loans, setLoans] = useState<Loan[]>([]);
@@ -245,13 +256,18 @@ export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, o
           {/* OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div>
-                <h1 className="font-display text-2xl font-bold text-slate-900">
-                  {t('lender.overviewTitle')}
-                </h1>
-                <p className="text-sm text-slate-600 mt-0.5">
-                  {t('lender.overviewSub')}
-                </p>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold text-violet-700">
+                    {user.organization || 'Lender Portfolio'} · Isolated Underwriting Account
+                  </p>
+                  <h1 className="font-display text-2xl font-bold text-slate-900 mt-0.5">
+                    {user.name} — {t('lender.overviewTitle')}
+                  </h1>
+                  <p className="text-sm text-slate-600 mt-0.5">
+                    {t('lender.overviewSub')}
+                  </p>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-6 bg-white border border-violet-200 rounded-xl divide-y lg:divide-y-0 lg:divide-x divide-violet-100 shadow-xs">
@@ -473,12 +489,33 @@ export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, o
                     {/* Borrower Financial Profile */}
                     <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
                       <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
-                        <div>
-                          <p className="text-xs font-mono text-slate-500">{selectedLoan.loanId}</p>
+                        <div className="space-y-1">
+                          <p className="text-xs font-mono text-slate-500">
+                            {selectedLoan.loanId}
+                            {selectedLoan.targetLenderName
+                              ? ` · Requested Lender: ${selectedLoan.targetLenderName}`
+                              : ' · Open Marketplace'}
+                          </p>
                           <h2 className="font-display text-lg font-bold text-slate-900">
                             {selectedLoan.borrowerName}
                           </h2>
                           <p className="text-xs text-slate-500">{selectedLoan.borrowerEmail}</p>
+                          {(selectedLoan.borrowerPhone || selectedLoan.borrowerAddress) && (
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-600">
+                              {selectedLoan.borrowerPhone && (
+                                <span className="inline-flex items-center gap-1 font-medium text-teal-800">
+                                  <Phone className="w-3.5 h-3.5" />
+                                  {selectedLoan.borrowerPhone}
+                                </span>
+                              )}
+                              {selectedLoan.borrowerAddress && (
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="w-3.5 h-3.5 text-violet-700" />
+                                  {selectedLoan.borrowerAddress}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
                         <span className={`text-xs font-semibold ${statusTextColor(selectedLoan.status)}`}>
                           {formatStatusLabel(selectedLoan.status)}
@@ -918,7 +955,7 @@ export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, o
                 <div className="px-6 py-4 border-b border-slate-200 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-purple-700" />
                   <h2 className="font-display text-base font-bold text-slate-900">
-                    Pinned Loan Agreements (IPFS)
+                    Pinned Loan Agreements & Documents (IPFS)
                   </h2>
                 </div>
                 <div className="divide-y divide-slate-100">
@@ -926,7 +963,7 @@ export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, o
                     <div key={doc.id} className="px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
                       <div>
                         <p className="font-semibold text-slate-900">
-                          {doc.loanId} · {doc.filename}
+                          {doc.loanId} · {doc.filename} ({doc.documentType})
                         </p>
                         <p className="font-mono text-slate-500 mt-0.5">{doc.cid}</p>
                       </div>
@@ -942,6 +979,15 @@ export const LenderDashboard: React.FC<LenderDashboardProps> = ({ user, token, o
                 </div>
               </div>
             </div>
+          )}
+
+          {/* PROFILE & CONTACT DIRECTORY */}
+          {activeTab === 'profile' && (
+            <ProfileAndDirectoryPanel
+              user={user}
+              token={token}
+              onUserUpdated={onUserUpdated}
+            />
           )}
         </>
       )}

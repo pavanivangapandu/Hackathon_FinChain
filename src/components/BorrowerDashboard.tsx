@@ -9,6 +9,7 @@ import {
   FileText,
   LayoutDashboard,
   Loader2,
+  PenTool,
   ShieldCheck,
   Sparkles,
   Trash2,
@@ -44,16 +45,24 @@ import {
   SmartContractModal,
 } from './SharedInspectors.tsx';
 import { RepaymentCheckout } from './RepaymentCheckout.tsx';
+import { ProfileAndDirectoryPanel } from './ProfileAndDirectoryPanel.tsx';
+import { SignaturePad } from './SignaturePad.tsx';
 import { type NavItem, WorkspaceShell } from './WorkspaceShell.tsx';
 import { useI18n } from '../i18n/I18nContext.tsx';
 
 interface BorrowerDashboardProps {
   user: PublicUser;
   token: string;
+  onUserUpdated: (updated: PublicUser) => void;
   onSignOut: () => void;
 }
 
-export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, token, onSignOut }) => {
+export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({
+  user,
+  token,
+  onUserUpdated,
+  onSignOut,
+}) => {
   const { t } = useI18n();
 
   const navItems: NavItem[] = [
@@ -81,6 +90,10 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
   const [showContractForLoan, setShowContractForLoan] = useState<Loan | null>(null);
 
   // Apply Form State
+  const [borrowerPhone, setBorrowerPhone] = useState(user.phone ?? '');
+  const [borrowerAddress, setBorrowerAddress] = useState(user.address ?? '');
+  const [targetLenderId, setTargetLenderId] = useState('');
+  const [availableLenders, setAvailableLenders] = useState<PublicUser[]>([]);
   const [monthlyIncome, setMonthlyIncome] = useState('85000');
   const [existingDebt, setExistingDebt] = useState('8000');
   const [employmentType, setEmploymentType] = useState<EmploymentType>('salaried');
@@ -90,7 +103,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
   const [loanPurpose, setLoanPurpose] = useState('');
   const [uploadedDocs, setUploadedDocs] = useState<
     Array<{
-      documentType: 'Identity Proof' | 'Income Proof' | 'Supporting Document';
+      documentType: 'Identity Proof' | 'Income Proof' | 'Borrower Signature' | 'Supporting Document';
       filename: string;
       mimeType: string;
       base64Data: string;
@@ -100,6 +113,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
       verifiedLabel?: string;
     }>
   >([]);
+  const [showSignaturePad, setShowSignaturePad] = useState(false);
   const [verifyingSlot, setVerifyingSlot] = useState<string | null>(null);
   const [slotErrors, setSlotErrors] = useState<Record<string, string>>({});
   const [submittingLoan, setSubmittingLoan] = useState(false);
@@ -110,18 +124,25 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
   const [payingLoanId, setPayingLoanId] = useState<string | null>(null);
   const [repayFeedback, setRepayFeedback] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!borrowerPhone && user.phone) setBorrowerPhone(user.phone);
+    if (!borrowerAddress && user.address) setBorrowerAddress(user.address);
+  }, [user.phone, user.address]);
+
   const loadWorkspaceData = async () => {
     setLoading(true);
     setError(null);
     try {
-      const [loansRes, eventsRes, notifRes] = await Promise.all([
+      const [loansRes, eventsRes, notifRes, lendersRes] = await Promise.all([
         apiRequest<{ loans: Loan[] }>('/api/loans', { token }),
         apiRequest<{ events: LoanEvent[] }>('/api/events', { token }),
         apiRequest<{ notifications: NotificationItem[] }>('/api/notifications', { token }),
+        apiRequest<{ lenders: PublicUser[] }>('/api/lenders', { token }),
       ]);
       setLoans(loansRes.loans);
       setEvents(eventsRes.events);
       setNotifications(notifRes.notifications);
+      setAvailableLenders(lendersRes.lenders);
       if (loansRes.loans.length > 0 && !selectedLoanId) {
         setSelectedLoanId(loansRes.loans[0].loanId);
       }
@@ -161,7 +182,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
     .filter((x): x is { loan: Loan; installment: Loan['installments'][number] } => x !== null)[0];
 
   const handleFileAttach = async (
-    docType: 'Identity Proof' | 'Income Proof' | 'Supporting Document',
+    docType: 'Identity Proof' | 'Income Proof' | 'Borrower Signature' | 'Supporting Document',
     file: File | null
   ) => {
     if (!file) return;
@@ -173,7 +194,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
     });
 
     const allowed =
-      docType === 'Identity Proof'
+      docType === 'Identity Proof' || docType === 'Borrower Signature'
         ? ['application/pdf', 'image/png', 'image/jpeg']
         : ['application/pdf', 'image/png', 'image/jpeg', 'text/plain'];
     const lowerName = file.name.toLowerCase();
@@ -193,6 +214,8 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
       const msg =
         docType === 'Identity Proof'
           ? 'Identity Proof requires an Aadhaar Card PDF, PNG, or JPG image.'
+          : docType === 'Borrower Signature'
+          ? 'Borrower Signature requires a PDF, PNG, or JPG image (or use the Draw pad).'
           : 'Unsupported file format. Please upload PDF, PNG, JPG, or TXT.';
       setSlotErrors((prev) => ({ ...prev, [docType]: msg }));
       setError(msg);
@@ -267,6 +290,9 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
           verifiedLabel: verification.detectedDocumentType,
         },
       ]);
+      if (docType === 'Borrower Signature') {
+        setShowSignaturePad(false);
+      }
     } catch (err) {
       setUploadedDocs((prev) => prev.filter((d) => d.documentType !== docType));
       const msg = err instanceof Error ? err.message : 'Document verification failed.';
@@ -284,7 +310,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
     try {
       const res = await apiRequest<{
         documents: Array<{
-          documentType: 'Identity Proof' | 'Income Proof';
+          documentType: 'Identity Proof' | 'Income Proof' | 'Borrower Signature';
           filename: string;
           mimeType: string;
           base64Data: string;
@@ -301,6 +327,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
         },
       });
       setUploadedDocs(res.documents);
+      setShowSignaturePad(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not attach sample demo documents.');
     } finally {
@@ -310,7 +337,8 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
 
   const hasIdentityDoc = uploadedDocs.some((d) => d.documentType === 'Identity Proof');
   const hasIncomeDoc = uploadedDocs.some((d) => d.documentType === 'Income Proof');
-  const hasRequiredDocs = hasIdentityDoc && hasIncomeDoc;
+  const hasSignatureDoc = uploadedDocs.some((d) => d.documentType === 'Borrower Signature');
+  const hasRequiredDocs = hasIdentityDoc && hasIncomeDoc && hasSignatureDoc;
 
   const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -318,6 +346,15 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
     setApplySuccessMsg(null);
     setDocValidationAttempted(true);
 
+    const digitsOnly = borrowerPhone.replace(/\D/g, '');
+    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+      setError('Please enter a valid 10–15 digit phone number so lenders can reach you.');
+      return;
+    }
+    if (borrowerAddress.trim().length < 8) {
+      setError('Please enter your complete residential address (at least 8 characters).');
+      return;
+    }
     if (!hasRequiredDocs) {
       setError(t('docUpload.missingError'));
       return;
@@ -325,10 +362,13 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
 
     setSubmittingLoan(true);
     try {
-      const res = await apiRequest<{ loan: Loan }>('/api/loans', {
+      const res = await apiRequest<{ loan: Loan; user?: PublicUser }>('/api/loans', {
         method: 'POST',
         token,
         body: {
+          borrowerPhone: borrowerPhone.trim(),
+          borrowerAddress: borrowerAddress.trim(),
+          ...(targetLenderId ? { targetLenderId } : {}),
           monthlyIncome: Number(monthlyIncome),
           existingMonthlyDebt: Number(existingDebt),
           employmentType,
@@ -339,6 +379,9 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
           uploadedDocuments: uploadedDocs,
         },
       });
+      if (res.user) {
+        onUserUpdated(res.user);
+      }
       setLoanPurpose('');
       setUploadedDocs([]);
       setSlotErrors({});
@@ -670,6 +713,56 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      Phone Number <span className="text-violet-700">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={borrowerPhone}
+                      onChange={(e) => setBorrowerPhone(e.target.value)}
+                      placeholder="e.g. +91 98765 43210"
+                      className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/25 focus:border-teal-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      Target Lender (Optional)
+                    </label>
+                    <select
+                      value={targetLenderId}
+                      onChange={(e) => setTargetLenderId(e.target.value)}
+                      className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/25 focus:border-teal-600"
+                    >
+                      <option value="">Open Marketplace (Any Verified Lender)</option>
+                      {availableLenders.map((lender) => (
+                        <option key={lender.id} value={lender.id}>
+                          {lender.name}
+                          {lender.organization ? ` (${lender.organization})` : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                    Residential Address <span className="text-violet-700">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    minLength={8}
+                    maxLength={240}
+                    value={borrowerAddress}
+                    onChange={(e) => setBorrowerAddress(e.target.value)}
+                    placeholder="House/Flat No., Street, Locality, City, State & PIN Code"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/25 focus:border-teal-600"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
                       Monthly Income (INR)
                     </label>
                     <input
@@ -808,11 +901,12 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {(
                       [
                         { type: 'Identity Proof', label: t('docUpload.idProof'), required: true },
                         { type: 'Income Proof', label: t('docUpload.incomeProof'), required: true },
+                        { type: 'Borrower Signature', label: t('docUpload.signature'), required: true },
                         { type: 'Supporting Document', label: t('docUpload.extraProof'), required: false },
                       ] as const
                     ).map((slot) => {
@@ -864,6 +958,8 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
                               <p className="text-[11px] text-slate-500">
                                 {slot.type === 'Identity Proof'
                                   ? 'Aadhaar Card PDF, PNG, or JPG only'
+                                  : slot.type === 'Borrower Signature'
+                                  ? 'Upload signature image/PDF or draw directly below'
                                   : 'PDF, PNG, JPG, TXT (max 2 MB)'}
                               </p>
                             )}
@@ -874,36 +970,60 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
                                 <span>{slotError}</span>
                               </div>
                             )}
-                          </div>
 
-                          <div className="flex items-center justify-between gap-2">
-                            <label
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-white border border-teal-300 hover:bg-teal-50 rounded-lg ${
-                                verifyingSlot !== null ? 'opacity-60 pointer-events-none' : 'cursor-pointer'
-                              }`}
-                            >
-                              {isVerifying ? (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                              ) : (
-                                <Upload className="w-3.5 h-3.5" />
-                              )}
-                              <span>{attached ? t('docUpload.attached') : 'Upload'}</span>
-                              <input
-                                type="file"
+                            {slot.type === 'Borrower Signature' && showSignaturePad && !isVerifying && (
+                              <SignaturePad
                                 disabled={verifyingSlot !== null}
-                                accept={
-                                  slot.type === 'Identity Proof'
-                                    ? '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg'
-                                    : '.pdf,.png,.jpg,.jpeg,.txt,application/pdf,image/png,image/jpeg,text/plain'
-                                }
-                                className="hidden"
-                                onChange={(e) => {
-                                  const f = e.target.files?.[0] ?? null;
-                                  void handleFileAttach(slot.type, f);
-                                  e.target.value = '';
+                                onSaveSignature={(file) => {
+                                  void handleFileAttach('Borrower Signature', file);
                                 }}
                               />
-                            </label>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <label
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-white border border-teal-300 hover:bg-teal-50 rounded-lg ${
+                                  verifyingSlot !== null ? 'opacity-60 pointer-events-none' : 'cursor-pointer'
+                                }`}
+                              >
+                                {isVerifying ? (
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                ) : (
+                                  <Upload className="w-3.5 h-3.5" />
+                                )}
+                                <span>{attached ? t('docUpload.attached') : 'Upload'}</span>
+                                <input
+                                  type="file"
+                                  disabled={verifyingSlot !== null}
+                                  accept={
+                                    slot.type === 'Identity Proof' || slot.type === 'Borrower Signature'
+                                      ? '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg'
+                                      : '.pdf,.png,.jpg,.jpeg,.txt,application/pdf,image/png,image/jpeg,text/plain'
+                                  }
+                                  className="hidden"
+                                  onChange={(e) => {
+                                    const f = e.target.files?.[0] ?? null;
+                                    void handleFileAttach(slot.type, f);
+                                    e.target.value = '';
+                                  }}
+                                />
+                              </label>
+
+                              {slot.type === 'Borrower Signature' && (
+                                <button
+                                  type="button"
+                                  disabled={verifyingSlot !== null}
+                                  onClick={() => setShowSignaturePad((prev) => !prev)}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-violet-800 bg-white border border-violet-300 hover:bg-violet-50 disabled:opacity-60 rounded-lg cursor-pointer"
+                                >
+                                  <PenTool className="w-3.5 h-3.5" />
+                                  <span>{showSignaturePad ? 'Hide Pad' : 'Draw Signature'}</span>
+                                </button>
+                              )}
+                            </div>
+
                             {attached && (
                               <button
                                 type="button"
@@ -932,7 +1052,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
 
                 <div className="pt-3 border-t border-violet-100 flex flex-wrap items-center justify-between gap-4">
                   <p className="text-xs text-slate-500">
-                    Note: A verified Aadhaar Card (Identity Proof) and Income Proof are required before scoring &amp; submission.
+                    Note: Verified Aadhaar Card, Income Proof, and Borrower Signature are required before scoring &amp; submission.
                   </p>
                   <button
                     type="submit"
@@ -1140,6 +1260,24 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
                       <p className="text-slate-500">Requested Tenure</p>
                       <p className="font-semibold text-slate-900 tabular-nums mt-0.5">
                         {selectedLoan.tenureMonths} months
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-slate-500">Contact Phone</p>
+                      <p className="font-semibold text-slate-900 mt-0.5">
+                        {selectedLoan.borrowerPhone ?? user.phone ?? '—'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-slate-500">Routing</p>
+                      <p className="font-semibold text-violet-700 mt-0.5">
+                        {selectedLoan.targetLenderName ?? 'Open Marketplace'}
+                      </p>
+                    </div>
+                    <div className="col-span-2">
+                      <p className="text-slate-500">Residential Address</p>
+                      <p className="font-semibold text-slate-900 mt-0.5">
+                        {selectedLoan.borrowerAddress ?? user.address ?? '—'}
                       </p>
                     </div>
                   </div>
@@ -1481,40 +1619,7 @@ export const BorrowerDashboard: React.FC<BorrowerDashboardProps> = ({ user, toke
 
           {/* 9. PROFILE */}
           {activeTab === 'profile' && (
-            <div className="max-w-2xl bg-white border border-slate-200 rounded-xl p-8 space-y-6">
-              <div>
-                <h1 className="font-display text-2xl font-bold text-slate-900">
-                  Digital Identity & Profile
-                </h1>
-                <p className="text-sm text-slate-600 mt-1">
-                  Synthetic hackathon identity protected by backend JWT role enforcement.
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm border-t border-slate-100 pt-5">
-                <div>
-                  <p className="text-xs text-slate-500">Full Name</p>
-                  <p className="font-semibold text-slate-900 mt-0.5">{user.name}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500">Email</p>
-                  <p className="font-semibold text-slate-900 mt-0.5">{user.email}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500">Assigned Role</p>
-                  <p className="font-semibold text-teal-700 capitalize mt-0.5">{user.role}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500">Organization</p>
-                  <p className="font-semibold text-slate-900 mt-0.5">{user.organization ?? '—'}</p>
-                </div>
-                <div className="sm:col-span-2">
-                  <p className="text-xs text-slate-500">Testnet Wallet Address</p>
-                  <p className="font-mono text-xs text-slate-800 mt-0.5 break-all">
-                    {user.walletAddress}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <ProfileAndDirectoryPanel user={user} token={token} onUserUpdated={onUserUpdated} />
           )}
         </>
       )}

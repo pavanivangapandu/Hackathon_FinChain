@@ -31,6 +31,9 @@ export interface PublicUser {
   role: UserRole;
   walletAddress: string;
   organization?: string;
+  phone?: string;
+  address?: string;
+  avatarDataUrl?: string;
   createdAt: string;
 }
 
@@ -99,6 +102,7 @@ export interface IpfsDocument {
   documentType:
     | 'Identity Proof'
     | 'Income Proof'
+    | 'Borrower Signature'
     | 'Supporting Document'
     | 'Loan Agreement'
     | 'Repayment Receipt'
@@ -143,6 +147,10 @@ export interface Loan {
   borrowerId: string;
   borrowerName: string;
   borrowerEmail: string;
+  borrowerPhone?: string;
+  borrowerAddress?: string;
+  targetLenderId?: string;
+  targetLenderName?: string;
   monthlyIncome: number;
   existingMonthlyDebt: number;
   employmentType: EmploymentType;

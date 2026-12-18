@@ -141,6 +141,8 @@ function buildInitialSeedState(): DatabaseState {
       role: 'borrower',
       walletAddress: deriveWalletAddress('borrower@finchain.demo'),
       organization: 'Individual Applicant',
+      phone: '+91 98201 44120',
+      address: '402 Indiranagar 12th Main, Bengaluru, KA 560038',
       createdAt: isoAt(-20),
       passwordHash: demoPassHash,
     },
@@ -151,6 +153,8 @@ function buildInitialSeedState(): DatabaseState {
       role: 'borrower',
       walletAddress: deriveWalletAddress('priya.nair@finchain.demo'),
       organization: 'Nair Design Studio',
+      phone: '+91 98450 21894',
+      address: '18 Panampilly Nagar, Kochi, KL 682036',
       createdAt: isoAt(-15),
       passwordHash: demoPassHash,
     },
@@ -161,6 +165,8 @@ function buildInitialSeedState(): DatabaseState {
       role: 'borrower',
       walletAddress: deriveWalletAddress('rohan.k@finchain.demo'),
       organization: 'Independent Contractor',
+      phone: '+91 97652 33018',
+      address: '27 Koregaon Park Lane 5, Pune, MH 411001',
       createdAt: isoAt(-10),
       passwordHash: demoPassHash,
     },
@@ -171,6 +177,8 @@ function buildInitialSeedState(): DatabaseState {
       role: 'lender',
       walletAddress: deriveWalletAddress('lender@finchain.demo'),
       organization: 'Horizon Credit Pool',
+      phone: '+91 98112 77504',
+      address: 'Tower B, Cyber Hub, Gurugram, HR 122002',
       createdAt: isoAt(-30),
       passwordHash: demoPassHash,
     },
@@ -181,6 +189,8 @@ function buildInitialSeedState(): DatabaseState {
       role: 'auditor',
       walletAddress: deriveWalletAddress('auditor@finchain.demo'),
       organization: 'Veritas Ledger Oversight',
+      phone: '+91 98220 66109',
+      address: 'BKC FinTech Plaza, Mumbai, MH 400051',
       createdAt: isoAt(-30),
       passwordHash: demoPassHash,
     },
@@ -694,6 +704,38 @@ class FinChainDatabase {
       try {
         const raw = fs.readFileSync(DB_FILE, 'utf8');
         this.state = JSON.parse(raw) as DatabaseState;
+        const seedContacts: Record<string, { phone: string; address: string }> = {
+          usr_borrower_1: {
+            phone: '+91 98201 44120',
+            address: '402 Indiranagar 12th Main, Bengaluru, KA 560038',
+          },
+          usr_borrower_2: {
+            phone: '+91 98450 21894',
+            address: '18 Panampilly Nagar, Kochi, KL 682036',
+          },
+          usr_borrower_3: {
+            phone: '+91 97652 33018',
+            address: '27 Koregaon Park Lane 5, Pune, MH 411001',
+          },
+          usr_lender_1: {
+            phone: '+91 98112 77504',
+            address: 'Tower B, Cyber Hub, Gurugram, HR 122002',
+          },
+          usr_auditor_1: {
+            phone: '+91 98220 66109',
+            address: 'BKC FinTech Plaza, Mumbai, MH 400051',
+          },
+        };
+        let patched = false;
+        for (const u of this.state.users) {
+          const def = seedContacts[u.id];
+          if (def && (!u.phone || !u.address)) {
+            u.phone = u.phone || def.phone;
+            u.address = u.address || def.address;
+            patched = true;
+          }
+        }
+        if (patched) this.persist();
       } catch {
         this.state = buildInitialSeedState();
         this.persist();
@@ -728,12 +770,43 @@ class FinChainDatabase {
     return this.state.users.find((u) => u.email.toLowerCase() === email.toLowerCase()) ?? null;
   }
 
+  public listPublicUsers(): PublicUser[] {
+    return this.state.users.map((u) => this.toPublicUser(u));
+  }
+
+  public updateUserProfile(
+    id: string,
+    patch: {
+      name?: string;
+      organization?: string;
+      phone?: string;
+      address?: string;
+      avatarDataUrl?: string | null;
+    }
+  ): PublicUser | null {
+    const user = this.state.users.find((u) => u.id === id);
+    if (!user) return null;
+    if (patch.name !== undefined) user.name = patch.name;
+    if (patch.organization !== undefined) user.organization = patch.organization;
+    if (patch.phone !== undefined) user.phone = patch.phone;
+    if (patch.address !== undefined) user.address = patch.address;
+    if (patch.avatarDataUrl === null) {
+      delete user.avatarDataUrl;
+    } else if (patch.avatarDataUrl !== undefined) {
+      user.avatarDataUrl = patch.avatarDataUrl;
+    }
+    this.persist();
+    return this.toPublicUser(user);
+  }
+
   public createUser(params: {
     name: string;
     email: string;
     password: string;
     role: UserRole;
     organization?: string;
+    phone?: string;
+    address?: string;
   }): PublicUser {
     const id = `usr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const user: StoredUser = {
@@ -743,6 +816,8 @@ class FinChainDatabase {
       role: params.role,
       walletAddress: deriveWalletAddress(params.email.toLowerCase() + ':' + id),
       organization: params.organization || (params.role === 'borrower' ? 'Individual Applicant' : 'FinChain Member'),
+      ...(params.phone ? { phone: params.phone } : {}),
+      ...(params.address ? { address: params.address } : {}),
       createdAt: new Date().toISOString(),
       passwordHash: hashPassword(params.password),
     };

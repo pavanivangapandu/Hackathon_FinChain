@@ -8,7 +8,9 @@
       "walletAddress": "0x5b2553e9eef768097f0adb357846ed6d25429d3d",
       "organization": "Individual Applicant",
       "createdAt": "2026-11-20T09:00:00.000Z",
-      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b",
+      "phone": "+91 98201 44120",
+      "address": "402 Indiranagar 12th Main, Bengaluru, KA 560038"
     },
     {
       "id": "usr_borrower_2",
@@ -18,7 +20,9 @@
       "walletAddress": "0x52eab047d16d7c44498992e53a4d25b3108a87b0",
       "organization": "Nair Design Studio",
       "createdAt": "2026-11-25T09:00:00.000Z",
-      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b",
+      "phone": "+91 98450 21894",
+      "address": "18 Panampilly Nagar, Kochi, KL 682036"
     },
     {
       "id": "usr_borrower_3",
@@ -28,7 +32,9 @@
       "walletAddress": "0x6d533e2e486ce83d81763dd85813e7717e98dfe5",
       "organization": "Independent Contractor",
       "createdAt": "2026-11-30T09:00:00.000Z",
-      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b",
+      "phone": "+91 97652 33018",
+      "address": "27 Koregaon Park Lane 5, Pune, MH 411001"
     },
     {
       "id": "usr_lender_1",
@@ -38,7 +44,9 @@
       "walletAddress": "0x6b883473c3e971f2a423f98ae82739a8db2c506e",
       "organization": "Horizon Credit Pool",
       "createdAt": "2026-11-10T09:00:00.000Z",
-      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b",
+      "phone": "+91 98112 77504",
+      "address": "Tower B, Cyber Hub, Gurugram, HR 122002"
     },
     {
       "id": "usr_auditor_1",
@@ -48,7 +56,9 @@
       "walletAddress": "0xc8f0c2500fa61d5eb070952c15c8fcf73059920f",
       "organization": "Veritas Ledger Oversight",
       "createdAt": "2026-11-10T09:00:00.000Z",
-      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b"
+      "passwordHash": "1aa120c4c25dce0695f623b49ac929dc:dc80eabd776cf21dd0fb5ae8b2ec1632abeba10a57769206a785306815c5826b2208305adbc7b4bd611887a18ba833a85d4f7a199818a071bab47b5865d1096b",
+      "phone": "+91 98220 66109",
+      "address": "BKC FinTech Plaza, Mumbai, MH 400051"
     },
     {
       "id": "usr_1797579927733_qusc6",

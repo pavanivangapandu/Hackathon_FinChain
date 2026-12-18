@@ -87,12 +87,31 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
       </nav>
 
       <div className="p-4 border-t border-violet-100 bg-gradient-to-b from-white to-violet-50/40 space-y-3">
-        <div className="space-y-0.5">
-          <p className="text-xs font-semibold text-slate-900 truncate">{user.name}</p>
-          <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
-          <p className="text-[11px] font-mono text-violet-600 truncate">
-            {shortHash(user.walletAddress, 8, 6)}
-          </p>
+        <div className="flex items-center gap-3">
+          {user.avatarDataUrl ? (
+            <img
+              src={user.avatarDataUrl}
+              alt={user.name}
+              className="w-10 h-10 rounded-full object-cover border border-teal-500 shrink-0"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-violet-700 text-white text-xs font-bold flex items-center justify-center shrink-0">
+              {user.name
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((p) => p[0]?.toUpperCase() ?? '')
+                .join('') || 'FF'}
+            </div>
+          )}
+          <div className="min-w-0 space-y-0.5">
+            <p className="text-xs font-semibold text-slate-900 truncate">{user.name}</p>
+            <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
+            {user.phone && <p className="text-[11px] text-teal-700 truncate">{user.phone}</p>}
+            <p className="text-[11px] font-mono text-violet-600 truncate">
+              {shortHash(user.walletAddress, 8, 6)}
+            </p>
+          </div>
         </div>
         <button
           type="button"

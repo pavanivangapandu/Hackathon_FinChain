@@ -110,14 +110,49 @@ function AppContent() {
     setView('landing');
   };
 
+  const handleUserUpdated = (updatedUser: PublicUser) => {
+    setUser(updatedUser);
+    if (token) {
+      try {
+        window.sessionStorage.setItem(
+          SESSION_STORAGE_KEY,
+          JSON.stringify({ token, user: updatedUser })
+        );
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  };
+
   if (view === 'workspace' && token && user) {
     if (user.role === 'borrower') {
-      return <BorrowerDashboard user={user} token={token} onSignOut={handleSignOut} />;
+      return (
+        <BorrowerDashboard
+          user={user}
+          token={token}
+          onUserUpdated={handleUserUpdated}
+          onSignOut={handleSignOut}
+        />
+      );
     }
     if (user.role === 'lender') {
-      return <LenderDashboard user={user} token={token} onSignOut={handleSignOut} />;
+      return (
+        <LenderDashboard
+          user={user}
+          token={token}
+          onUserUpdated={handleUserUpdated}
+          onSignOut={handleSignOut}
+        />
+      );
     }
-    return <AuditorDashboard user={user} token={token} onSignOut={handleSignOut} />;
+    return (
+      <AuditorDashboard
+        user={user}
+        token={token}
+        onUserUpdated={handleUserUpdated}
+        onSignOut={handleSignOut}
+      />
+    );
   }
 
   if (view === 'auth') {

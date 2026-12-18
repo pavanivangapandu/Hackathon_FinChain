@@ -101,6 +101,18 @@ Provide a short, clear user-facing reason explaining what was detected.`,
     };
   }
 
+  if (documentType === 'Borrower Signature') {
+    return {
+      systemInstruction:
+        'You are a KYC signature verification specialist for a regulated digital lending platform. Approve only genuine handwritten signatures (scanned/photographed on paper or digitally signed on a white signature pad). Never approve random photos, selfies, scenery, Aadhaar cards, blank images, or unrelated PDFs.',
+      userPrompt: `Examine this uploaded file carefully.
+Is this genuinely a handwritten signature of a borrower (either a scanned/photographed signature on paper or handwritten signature strokes on a white digital signature pad)?
+Set isValid=true ONLY if it clearly depicts a handwritten signature.
+Set isValid=false if it is blank/empty, a random photo, face/selfie, Aadhaar/ID card, invoice, or unrelated text/PDF.
+Provide a short, clear user-facing reason explaining what was detected.`,
+    };
+  }
+
   return {
     systemInstruction:
       'You are a KYC supporting document verifier for loan applications.',
@@ -112,21 +124,23 @@ Provide a short, clear user-facing reason explaining what was detected.`,
 }
 
 export async function verifyUploadedDocumentWithGemini(params: {
-  documentType: 'Identity Proof' | 'Income Proof' | 'Supporting Document';
+  documentType: 'Identity Proof' | 'Income Proof' | 'Borrower Signature' | 'Supporting Document';
   mimeType: string;
   base64Data: string;
   fileBytes: Buffer;
 }): Promise<DocumentVerificationOutcome> {
   const { documentType, mimeType, base64Data, fileBytes } = params;
 
-  // Identity Proof (Aadhaar Card) cannot be a plain .txt file
-  if (documentType === 'Identity Proof' && mimeType === 'text/plain') {
+  // Identity Proof (Aadhaar Card) and Borrower Signature cannot be plain .txt files
+  if ((documentType === 'Identity Proof' || documentType === 'Borrower Signature') && mimeType === 'text/plain') {
     return {
       isValid: false,
       detectedDocumentType: 'Plain Text File',
       confidence: 'high',
       reason:
-        'Plain text files are not accepted for Aadhaar verification. Please upload an Aadhaar Card image (PNG/JPG) or PDF.',
+        documentType === 'Identity Proof'
+          ? 'Plain text files are not accepted for Aadhaar verification. Please upload an Aadhaar Card image (PNG/JPG) or PDF.'
+          : 'Plain text files are not accepted for Borrower Signature. Please upload a signature image/PDF or draw your signature on the pad.',
     };
   }
 

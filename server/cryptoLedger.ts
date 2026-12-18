@@ -102,6 +102,8 @@ export function buildLoanAgreementText(loan: Loan): string {
     '',
     '1. PARTIES',
     `   Borrower       : ${loan.borrowerName} (${loan.borrowerEmail})`,
+    ...(loan.borrowerPhone ? [`   Borrower Phone : ${loan.borrowerPhone}`] : []),
+    ...(loan.borrowerAddress ? [`   Address        : ${loan.borrowerAddress}`] : []),
     `   Lender         : ${decision?.lenderName ?? 'Authorized FinChain Lender'}`,
     '',
     '2. APPROVED FINANCIAL TERMS',
